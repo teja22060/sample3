@@ -115,7 +115,7 @@ make dev
 |---|---|
 | UI | http://localhost:5173 |
 | API | http://localhost:8000 (interactive docs at `/docs`) |
-| Postgres | `localhost:5432`, user `workspace`, password `workspace`, db `workspace_auth` |
+| Postgres | `localhost:5433` (host; override with `POSTGRES_PORT`), user `workspace`, password `workspace`, db `workspace_auth` |
 
 | Make target | What it does |
 |---|---|

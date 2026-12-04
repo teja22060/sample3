@@ -1,6 +1,6 @@
 # Anwesha Mohanty
 
-**Junior DevOps Engineer**
+**Python Data Engineer | GenAI Engineer**
 
 Bangalore, India | +91-8917332560 | anweshamohanty026@gmail.com | [LinkedIn](https://www.linkedin.com)
 
@@ -8,7 +8,9 @@ Bangalore, India | +91-8917332560 | anweshamohanty026@gmail.com | [LinkedIn](htt
 
 ## Professional Summary
 
-DevOps Engineer with 2.5+ years of experience in cloud infrastructure automation, Kubernetes-based application deployments, CI/CD, and cloud-native operations across AWS and Microsoft Azure. Hands-on with AKS, EKS, Docker, Terraform, Helm, Azure DevOps, Jenkins, and GitOps workflows. Experienced in infrastructure provisioning, deployment troubleshooting, networking, IAM, security scanning, and observability using Prometheus, Grafana, and CloudWatch. Uses Python and Bash to support automation and operational tasks.
+**Python Data Engineer** and **GenAI Engineer** with **2 years 8 months** in industry and **1 year 9 months** building production AI and data products. Delivers **ETL pipelines**, **FastAPI** services, and **PostgreSQL**-backed applications, and applies **OpenAI**, **LangChain**, **LangGraph**, and **MCP** for RAG, document understanding, and analyst-ready insights.
+
+On **BlueConic** (hospitality CDP) at **Element Technologie**, built **GenAI-enhanced analytics** over guest profiles and campaign data for hotel brands, with an **AI gateway** using **LiteLLM** and **OpenRouter** for multi-provider routing, fallbacks, and cost control. At **Girimiti**, led **Intelligent KYC Cross-Document Matching** for **Pine Labs**—OCR and LLM extraction, confidence-scored name matching across **Aadhaar, PAN, GST, and Udyam**, and fewer manual reviews. Earlier work on **Payment Gateway**, **Invoice Digitization**, and platform **DevOps** (**AWS**, **Docker**, **Kubernetes**, **Terraform**, **Jenkins**) grounds delivery in reliable releases and observability.
 
 ---
 
@@ -16,72 +18,69 @@ DevOps Engineer with 2.5+ years of experience in cloud infrastructure automation
 
 | Area | Skills |
 |------|--------|
-| **Cloud & Infrastructure** | AWS (EC2, ECR, ECS, S3, VPC, Subnet, Route 53, IAM, ALB, CloudWatch, CloudTrail, Lambda, SNS, SQS, EventBridge, Auto Scaling, EBS); Azure (AKS, ACR, Key Vault, VNet, Subnet, RBAC, NSGs, Azure Monitor, Log Analytics) |
-| **Containers & IaC** | Docker, Kubernetes (EKS, AKS, ECS Fargate), Helm, Terraform, Ansible |
-| **CI/CD & GitOps** | Jenkins, Azure DevOps, AWS CodePipeline / CodeBuild / CodeDeploy, Git, GitHub Actions, Argo CD |
-| **Security & Networking** | SonarQube, Trivy, Checkov, IAM/RBAC, secrets management, SSL/TLS, Nginx Ingress, Istio/service mesh |
-| **Monitoring & Build** | Prometheus, Grafana, CloudWatch, CloudTrail, Maven, Gradle |
-| **Container Registries & Storage** | Nexus, Harbor, ECR, ACR |
-| **Scripting** | Python, Bash |
-| **Databases** | Amazon RDS, basic DynamoDB knowledge |
+| **Python language & backend** | Python 3, FastAPI, Uvicorn, Pydantic, REST APIs, async services, Makefile-based project workflows |
+| **GenAI** | OpenAI, LangChain, LangGraph, langchain-openai, MCP and MCP adapters, **LiteLLM**, **OpenRouter**, AI gateway patterns, prompt design, RAG, embeddings, semantic search, agents and tool calling, document OCR APIs, PaddleOCR |
+| **Python data engineering** | ETL/ELT pipelines, pandas, batch workers, data validation, feature stores on S3, Alembic schema changes, SQLAlchemy ORM |
+| **Databases** | PostgreSQL, Amazon RDS, S3; audit and onboarding data models |
+| **DevOps tooling** | Docker, Kubernetes (EKS, AKS), Terraform, Helm, Jenkins, Ansible, Azure DevOps, AWS CodePipeline, SonarQube, Prometheus, Grafana, CloudWatch, Harbor |
+| **Cloud platforms** | AWS (EC2, ECS, ECR, S3, VPC, IAM, ALB, Lambda), Azure (AKS, ACR, Key Vault) |
+| **Domains** | Customer Data Platform (CDP), hotel guest analytics, payments KYC (Aadhaar, PAN, GST, Udyam), fintech onboarding |
 
 ---
 
 ## Professional Experience
 
-### Junior DevOps Engineer
+### Python Data Engineer | GenAI Engineer
 **Element Technologie Pvt Ltd** — Bangalore, India  
-*Nov 2025 – Present*
+*Client: BlueConic · Nov 2025 – Nov 2026 (last day 30 Nov 2026) · 1 yr 1 mo*
 
-- Designed, containerized, and deployed microservices and AI/ML applications on AWS EC2 and Azure AKS using Docker, Kubernetes, Helm, and Terraform; automated infrastructure provisioning, CI/CD workflows, and deployments using Azure DevOps and AWS CodePipeline.
-- Integrated DevSecOps security checks into CI/CD pipelines, including SAST (SonarQube), SCA, secrets scanning, container scanning (Trivy), IaC scanning (Checkov), and vulnerability management; supported DAST practices.
-- Managed AKS/EKS workloads, Helm releases, namespaces, ingress routing, application scaling, DNS, ALB, and SSL/TLS certificates for secure application access.
-- Implemented cloud security controls, including least-privilege IAM, workload identities, secrets management, CloudTrail audit logging, and GuardDuty threat detection.
-- Automated infrastructure and operational tasks using Python, Boto3, AWS APIs, and Bash scripting to reduce manual effort and improve deployment efficiency.
-- Established monitoring, logging, alerting, and dashboards using Prometheus, Grafana, and CloudWatch; troubleshot infrastructure, networking, Kubernetes, CI/CD, and production deployment issues.
-- Deployed GPU-accelerated PaddleOCR workloads on AWS EC2 g4dn.xlarge instances with NVIDIA Tesla T4 GPUs, optimized Docker resources, and supported cloud cost optimization.
-- Collaborated with development, security, architecture, and operations teams on architecture reviews, security assessments, release planning, production readiness, and operational documentation.
+- Delivered **BlueConic CDP — GenAI Hospitality Analytics**: Python services and data jobs over unified **guest profiles** and **behavioral events** for hotel marketing and revenue teams.
+- Operated a **BlueConic AI gateway** using **LiteLLM** and **OpenRouter**: unified API for multiple LLM providers, routing, retries, and usage tracking for hospitality analytics workloads.
+- Built **GenAI-enhanced analytics**—natural-language summaries, segment readouts, and Q&A—via **LangChain** and **LangGraph**, with **SQL** and **pandas** checks for trustworthy metrics.
+- Developed **FastAPI** backends with **PostgreSQL**, **SQLAlchemy**, and **Alembic**; ingested CDP exports and persisted inference outputs for dashboards and QA.
+- Ran services on **AWS** / **Azure AKS** with **Docker** and **CI/CD** (Azure DevOps); monitored with **Prometheus**, **Grafana**, and **CloudWatch**.
+- Enforced **guest PII**, consent, and audit logging for enterprise SaaS.
 
-### Trainee DevOps Engineer
-**Girmiti Software Pvt Ltd** — Bangalore, India  
-*Apr 2024 – Nov 2025*
+### Girimiti Software Pvt Ltd — Bangalore, India  
+*Apr 2024 – Nov 2025 · 1 yr 8 mo*
 
-- Automated infrastructure provisioning using Terraform and container orchestration using Docker and Kubernetes (EKS).
-- Implemented Prometheus, Grafana, and Amazon CloudWatch for application and infrastructure monitoring, contributing to a **30% reduction** in downtime incidents.
-- Integrated SonarQube and Harbor into development workflows for source code quality analysis, quality gates, and container image management and security scanning.
-- Managed AWS infrastructure, including VPCs, Application Load Balancers (ALBs), and ECS Fargate auto-scaling, achieving **20% cloud cost savings**.
-- Automated on-premises and VM-based deployments of Java, C#, and Android applications using Jenkins CI/CD, Ansible, and Python scripts, with regular source code analysis through SonarQube.
-- Managed build artifacts using Nexus and migrated source code repositories to Gitea, maintaining version control and continuity of development workflows.
-- Automated SSL/TLS certificate renewal and updates using ACME scripts; managed GoDaddy certificate renewals, imported certificates into AWS Certificate Manager (ACM), and configured DNS and ALB HTTPS listeners for secure application access.
-- Deployed microservices-based payment applications on AWS EC2 using AWS CodePipeline and CodeDeploy, integrating AWS WAF and CloudWatch monitoring to strengthen application security and operational visibility.
-- Supported PCI DSS-aligned security practices for payment application deployments, helping protect payment processing between end users and merchant accounts.
+#### GenAI Engineer — Payments KYC  
+*Mar 2025 – Nov 2025 · 9 mo*
+
+- Owned **Intelligent KYC Cross-Document Matching** for **Pine Labs** (payments company).
+- **Python data pipelines**: OCR/LLM extraction from **Aadhaar, PAN, GST, Udyam**, normalization, **confidence-scored fuzzy name matching**, straight-through vs manual review queues.
+- **FastAPI** onboarding APIs, **PostgreSQL** audit data, **S3** document storage; **OpenAI** and **LangChain** for extraction and grounding.
+
+#### Junior DevOps Engineer  
+*Apr 2024 – Feb 2025 · 11 mo*
+
+- Supported **Payment Gateway & Issuance Platform** releases: **Terraform**, **Docker**, **Kubernetes (EKS)**, **Jenkins**, **Ansible**, **AWS** (VPC, ALB, ECS Fargate, CodePipeline).
+- **Prometheus**, **Grafana**, and **CloudWatch** monitoring; **SonarQube** and **Harbor** in delivery workflows; **~30%** fewer downtime incidents and **~20%** AWS cost savings on owned stacks.
+- Moved into **Python data and GenAI** engineering from Mar 2025.
 
 ---
 
 ## Projects
 
-### AI-Bot Applications
-*Azure AKS, React, Node.js, Python*
+### BlueConic CDP — GenAI Hospitality Analytics & AI Gateway
+*BlueConic, hotels, Python, FastAPI, LiteLLM, OpenRouter, PostgreSQL, LangChain, LangGraph*
 
-- Deployed frontend, backend API, and AI service as separate containerized workloads to support independent deployment and scaling.
-- Provisioned Azure infrastructure and AKS resources with Terraform; managed Kubernetes Deployments, Services, namespaces, and Helm releases.
-- Configured Nginx Ingress host/path routing, Cert-Manager TLS automation, and Azure Key Vault access through managed identity.
-- Built CI/CD workflows to build and push images to a container registry, then deploy application updates to AKS with Helm.
-- Implemented monitoring for AI-bot applications using Prometheus and Grafana to track application health, pod resource utilization, CPU/memory usage, and deployment issues across Kubernetes workloads.
+- **AI gateway** (**LiteLLM**, **OpenRouter**) for governed multi-model access; GenAI insights and grounded Q&A over CDP profile and campaign data for hospitality brands.
+
+### Intelligent KYC Cross-Document Matching
+*Pine Labs, payments KYC, Python, FastAPI, AWS, PostgreSQL, OpenAI, LangChain*
+
+- Reduced manual validation by matching identity fields across Indian government documents with confidence scoring.
 
 ### Invoice Digitization / OCR
-*AWS, Docker, PaddleOCR, FastAPI*
+*Python, FastAPI, PaddleOCR, AWS*
 
-- Deployed GPU-based OCR workloads on AWS EC2 and containerized Python OCR/API services using Docker and Docker Compose.
-- Hosted backend workloads in private subnets and configured VPC networking, security groups, ALB routing, and Amazon ECR image storage.
-- Tuned Docker shared memory, resource limits, and CPU threading settings to improve OCR workload stability and large document processing.
-- Designed a private-subnet setup without a NAT Gateway to reduce recurring infrastructure costs, using pre-staged dependencies and images.
+- OCR APIs for invoice and document intake; patterns reused in KYC GenAI work.
 
 ### Payment Gateway & Issuance Platform
-*Jenkins, Ansible, AWS*
+*Jenkins, Ansible, Terraform, AWS, Python*
 
-- Automated on-premises and VM-based application deployments using Jenkins, Ansible, and Python scripts; integrated SonarQube for code quality analysis and Prometheus with Grafana for monitoring, metrics, and log analysis.
-- Deployed microservices-based payment applications on AWS EC2 using CodePipeline and CodeDeploy, implementing AWS WAF and PCI DSS-aligned security controls to secure payment processing between end users and merchant accounts.
+- Automated processor deployments and monitoring for Girimiti payment clients.
 
 ---
 

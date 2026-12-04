@@ -13,7 +13,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    database_url: str = "postgresql+psycopg2://workspace:workspace@localhost:5432/workspace_auth"
+    database_url: str = "postgresql+psycopg2://workspace:workspace@localhost:5433/workspace_auth"
     db_pool_size: int = 5
     db_max_overflow: int = 10
     jwt_secret: str = "change-me"
