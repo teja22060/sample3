@@ -59,6 +59,7 @@ ISTQB Foundation (v4.0) and Agile Tester.
 ## Experience
 
 ### Senior Test Engineer
+
 **IRIS Software** — Noida · Client: **Citi** · January 2022 – Present
 
 I work on Citi’s compliance portfolio: Regulatory Change BAU, Reg Change DO BAU, Reg Change DO Workflow, CARAM, RAIRA, Reg Intake, and MX Surveillance, across web and mobile.
@@ -78,6 +79,7 @@ Automation is my primary delivery. I decide what runs on every change, what runs
 Recognized repeatedly by the Scrum Master and Citi stakeholders. Young Achiever, IRIS and the Citi engagement.
 
 ### Senior Test Engineer / Business Analyst
+
 **Coforge (NIIT Technologies)** — Greater Noida · Client: **AFLAC** · October 2016 – December 2021
 
 Fortune 500 supplemental insurance. Products included Hospital Choice, Cancer, LIFE, Short Term Disability, Lump Sum Critical Illness, Juvenile Life, Accident, Agent Assist Direct LIFE, and Worksite LIFE.
