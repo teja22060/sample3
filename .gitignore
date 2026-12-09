@@ -18,6 +18,12 @@ frontend/dist/
 # Resume PDF build artifact
 resume/.Anusha_Kalla_Resume_print.html
 
+# Playwright / Java QA artifacts
+frontend/playwright-report/
+frontend/test-results/
+frontend/blob-report/
+tests/selenium-java/target/
+
 # OS / IDE
 .DS_Store
 *.log

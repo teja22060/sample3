@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "/external/health"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "ok": true,
+      "service": "wiremock-demo"
+    }
+  }
+}

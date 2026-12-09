@@ -1,0 +1,8 @@
+# Optional WireMock demo (contract stub). Not required for app smoke tests.
+services:
+  wiremock:
+    image: wiremock/wiremock:3.9.1
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./tests/wiremock:/home/wiremock

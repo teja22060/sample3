@@ -4,25 +4,25 @@ overview: "Implement a full test pyramid on sample3 (Workspace Auth + AI Chat): 
 todos:
   - id: gherkin-features
     content: Add features/*.feature (auth, workspace, RBAC, dashboard, chat tags) + docs/qa/test-plan.md
-    status: pending
+    status: completed
   - id: postman-newman
     content: Create postman/ collection + local/ci environments with login→token→workspace chaining
-    status: pending
+    status: completed
   - id: pytest-api
     content: Scaffold backend/tests (conftest, smoke integration tests for auth/RBAC/dashboard)
-    status: pending
+    status: completed
   - id: selenium-java
     content: "Add tests/selenium-java Maven module: Cucumber glue, POM pages, TestNG smoke/regression suites"
-    status: pending
+    status: completed
   - id: playwright-e2e
     content: Add frontend Playwright config + @smoke e2e specs mirroring Gherkin
-    status: pending
+    status: completed
   - id: mocks-ci
     content: WireMock demo + CI env MCP_ENABLED=false; .github/workflows/qa.yml + Makefile test targets
-    status: pending
+    status: completed
   - id: readme-qa
     content: Document test commands and pyramid in README.md Testing section
-    status: pending
+    status: completed
 isProject: false
 ---
 

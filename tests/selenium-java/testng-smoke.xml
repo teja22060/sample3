@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="sample3-selenium-smoke">
+  <test name="CucumberSmoke">
+    <classes>
+      <class name="com.sample3.qa.RunSmokeTest"/>
+    </classes>
+  </test>
+</suite>

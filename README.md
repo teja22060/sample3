@@ -132,6 +132,26 @@ The MCP servers start in the background, and the first launch downloads them thr
 
 ---
 
+## Testing / QA
+
+Test pyramid for this app (auth, workspaces, RBAC, dashboard, chat). Gherkin scenarios live in [`features/`](features/); traceability in [`docs/qa/test-plan.md`](docs/qa/test-plan.md).
+
+**Prerequisites:** Postgres (`make infra`), Java **21** + Maven (SDKMAN), Node **23** (`nvm use` / [`.nvmrc`](.nvmrc)), global **Newman** (`npm install -g newman`), Playwright browsers (`cd frontend && npx playwright install chromium`).
+
+| Layer | Command | Notes |
+|---|---|---|
+| API smoke (pytest) | `make test-api` | `MCP_ENABLED=false`; uses seeded `admin@example.com` / `user@example.com` (`Test@1234`) |
+| API smoke (Newman) | `make test-newman` | API on `http://localhost:8000` |
+| UI smoke (Playwright) | `make test-e2e-js` | UI on `http://localhost:5173` |
+| UI smoke (Selenium + Cucumber) | `make test-e2e-java` | Same UI; `E2E_BASE_URL` override |
+| All smokes | `make qa-smoke` | Starts API + Vite, then **API before UI** (pytest → Newman → Playwright → Selenium) |
+
+Smoke runs **do not** call OpenAI (chat tests stop at create/list). Set `MCP_ENABLED=false` in CI and local smoke.
+
+Optional WireMock demo: `docker compose -f docker-compose.qa.yml up -d` → `curl http://localhost:8080/external/health`.
+
+---
+
 ## Configuration
 
 All settings live in the root `.env` (see `.env.example`).
@@ -323,7 +343,7 @@ Also worth knowing: **OpenAI Agents SDK** (lightweight agents, handoffs, and gua
 - **Chat returns 503.** `OPENAI_API_KEY` is not set in `.env`.
 - **Tools list is empty at first.** The MCP servers start in the background; the first request waits up to 90 seconds for them. Check `GET /api/chat/tools?engine=openai`.
 - **CORS error in the browser.** Add your origin to `CORS_ORIGINS` and restart the API.
-- **No RAG and no automated test suite yet.**
+- **No RAG yet.** QA automation: see [Testing / QA](#testing--qa).
 
 ---
 
