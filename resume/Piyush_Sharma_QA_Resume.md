@@ -1,6 +1,6 @@
 # Piyush Sharma
 
-**Senior Automation QA Engineer | Selenium · Playwright · API · GenAI-assisted CI**
+Senior Automation QA Engineer · Selenium · Playwright · API · GenAI-assisted CI
 
 New Delhi, India | +91-9818269894 | sharmapiyush.shab@gmail.com
 
@@ -58,7 +58,7 @@ Domain depth in **insurance** (policy lifecycle, mainframe, premium/claims) and 
 
 Compliance and **regulatory-change** portfolio: **Regulatory Change BAU**, **Reg Change DO BAU**, **Reg Change DO Workflow**, **CARAM**, **RAIRA**, **Reg Intake**, **MX Surveillance**, and related web and **mobile** applications.
 
-**Automation & delivery (primary responsibility)**
+#### Automation & delivery (primary responsibility)
 
 - Own **end-to-end automation strategy** for assigned streams: what runs on every PR (smoke), nightly (regression), and pre-release (full matrix on cloud).
 - Maintain **Selenium WebDriver + TestNG + Java** regression for legacy compliance UIs (**POM**, data-driven suites); integrate with **Jenkins**, **Maven**, and **Git**; publish **Allure** / JUnit results to stakeholders.
@@ -67,7 +67,7 @@ Compliance and **regulatory-change** portfolio: **Regulatory Change BAU**, **Reg
 - Partner with BAs and devs in refinement: turn **user stories** and acceptance criteria into **Gherkin** features, then automate with **Cucumber** (Java) or **pytest-bdd**-style bindings; keep step definitions thin and reusable.
 - Support **UAT** with automated data setup scripts and smoke packs; manual exploratory on new regulatory rules where automation lags one sprint.
 
-**Apr 2025 – Present — Playwright, GenAI, cloud execution, mocking**
+#### Apr 2025 – Present — Playwright, GenAI, cloud execution, mocking
 
 - Introduce **Playwright** for P0 web journeys (login, intake, approval paths) with role-based locators; retire overlapping Selenium cases gradually to reduce flake and runtime.
 - Use **Playwright MCP**, **Copilot**, and **ChatGPT** to explore pages and **draft Gherkin** from stories/OpenAPI; **QA reviews and edits** every script before source control — no unreviewed AI tests in production suites.
@@ -75,7 +75,7 @@ Compliance and **regulatory-change** portfolio: **Regulatory Change BAU**, **Reg
 - Introduce **WireMock** and **Postman mock servers** (and contract examples from OpenAPI) so PR builds hit **stable stubs** for downstream case-management and feed APIs; full integrated runs remain on scheduled staging jobs.
 - CI pipeline order: **API smoke (Newman/pytest)** → **Playwright smoke** → tagged regression; **sanity** job scoped to module under fix; fail-fast on smoke.
 
-**Recognition**
+#### Recognition
 
 - Repeated recognition from **Scrum Master** and **Citi** stakeholders for regulatory-delivery quality.
 - **Young Achiever** award from IRIS and Citi engagement manager.
@@ -89,21 +89,21 @@ Compliance and **regulatory-change** portfolio: **Regulatory Change BAU**, **Reg
 
 **Life and non-life** products on web, desktop, and mainframe-backed systems: Hospital Choice, Cancer, LIFE, Short Term Disability, Lump Sum Critical Illness, Juvenile Life, Accident, Agent Assist Direct LIFE, Worksite LIFE, and related modules.
 
-**Manual QA (approx. Oct 2016 – Dec 2019)**
+#### Manual QA (approx. Oct 2016 – Dec 2019)
 
 - Elicited and documented requirements; maintained **RTM**; prepared and executed functional, integration, **smoke**, **sanity**, **regression**, and **retest** cycles.
 - Validated **premium processing**, policy transactions, business rules, calculations, and reports on **Vantage/mainframe**; **mainframe testing** for policy create, maintain, and **claims**.
 - Authored **UAT** scenarios; logged defects in **JIRA** and **ALM**; JAD sessions with client, dev, and QA; **VersionOne** in Agile delivery.
 - Peer review (QR28), daily status, KT sessions, onshore–offshore coordination.
 
-**Automation transition (approx. Jan 2020 – Dec 2021, ~2 years)**
+#### Automation transition (approx. Jan 2020 – Dec 2021, ~2 years)
 
 - Transitioned from pure manual to **Selenium WebDriver** automation on **AFLAC web** applications — the only automation period at Coforge.
 - Designed **hybrid framework** with **Page Object Model**, **TestNG**, **Maven**, and **Git**; data-driven tests for product variants (life, cancer, disability).
 - Automated regression for high-volume policy UI flows; ran suites from **Jenkins**; introduced **Postman** for lightweight **API checks** behind new web features.
 - Mentored manual QA peers on object identification, waits, and defect reproduction for automation candidates.
 
-**Recognition**
+#### Recognition
 
 - Client and team recognition for **critical defect** finds; mentoring and release closure; onshore–offshore coordination.
 - **“KEEP IT UP”** ovation and **“PAT ON THE BACK”** from Delivery Manager.

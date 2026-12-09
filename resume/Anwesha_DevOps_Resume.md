@@ -1,6 +1,6 @@
 # Anwesha Mohanty
 
-**Python Data Engineer | GenAI Engineer**
+Python Data Engineer · GenAI Engineer
 
 Bangalore, India | +91-8917332560 | anweshamohanty026@gmail.com | [LinkedIn](https://www.linkedin.com)
 
@@ -41,11 +41,13 @@ On **BlueConic** (hospitality CDP) at **Element Technologie**, built **GenAI-enh
 - Ran services on **AWS** / **Azure AKS** with **Docker** and **CI/CD** (Azure DevOps); monitored with **Prometheus**, **Grafana**, and **CloudWatch**.
 - Enforced **guest PII**, consent, and audit logging for enterprise SaaS.
 
-### Girimiti Software Pvt Ltd — Bangalore, India  
-*Apr 2024 – Nov 2025 · 1 yr 8 mo*
+### Girimiti Software Pvt Ltd — Bangalore, India
 
-#### GenAI Engineer — Payments KYC  
-*Mar 2025 – Nov 2025 · 9 mo*
+Apr 2024 – Nov 2025 · 1 yr 8 mo
+
+#### GenAI Engineer — Payments KYC
+
+Mar 2025 – Nov 2025 · 9 mo
 
 - Owned **Intelligent KYC Cross-Document Matching** for **Pine Labs** (payments company).
 - **Python data pipelines**: OCR/LLM extraction from **Aadhaar, PAN, GST, Udyam**, normalization, **confidence-scored fuzzy name matching**, straight-through vs manual review queues.

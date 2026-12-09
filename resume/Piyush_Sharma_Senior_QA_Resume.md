@@ -1,7 +1,6 @@
 # Piyush Sharma
 
-**Senior Automation QA Engineer**  
-Insurance · Banking compliance · BDD · GenAI-ready verification
+Senior Automation QA Engineer · Insurance · Banking compliance · BDD · GenAI-ready verification
 
 New Delhi, India · +91-9818269894 · sharmapiyush.shab@gmail.com
 

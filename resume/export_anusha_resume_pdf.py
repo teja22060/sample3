@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Anusha resume PDF from docs/Anusha_Kalla_Resume.md (Chrome headless)."""
+"""Build Anusha resume PDF from Anusha_Kalla_Resume.md in this folder (Chrome headless)."""
 from __future__ import annotations
 
 import re

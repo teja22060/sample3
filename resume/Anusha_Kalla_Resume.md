@@ -1,7 +1,6 @@
 # Kalla VVNSSLM Anusha
 
-**Senior QA Engineer**  
-Selenium · Java · BDD · Verification engineering
+Senior QA Engineer · Selenium · Java · BDD · Verification engineering
 
 Phone: +91-9381849828 · Email: kallaanusha16@gmail.com  
 [LinkedIn](https://linkedin.com/in/anusha-kalla-b84108302) · [GitHub](https://github.com/kallaanusha16)
@@ -10,15 +9,15 @@ Phone: +91-9381849828 · Email: kallaanusha16@gmail.com
 
 ## Summary
 
-**QA experience — 5 years and 3 months total**
+### QA experience — 5 years and 3 months total
 
-| Role focus | Employer | Duration |
-|------------|----------|----------|
-| Manual → automation QA | Amaravathi Infotech | **3 years, 9 months** (June 2015 – March 2019) |
-| Automation QA (onboarding, KYC, gateways) | Girmiti Software | **11 months** (May 2024 – April 2025) |
-| **Verification engineering** | Inglodia | **7 months** (May 2026 – present) |
+| Role focus                                | Employer            | Duration                                       |
+| ----------------------------------------- | ------------------- | ---------------------------------------------- |
+| Manual → automation QA                    | Amaravathi Infotech | **3 years, 9 months** (June 2015 – March 2019) |
+| Automation QA (onboarding, KYC, gateways) | Girmiti Software    | **11 months** (May 2024 – April 2025)          |
+| **Verification engineering**              | Inglodia            | **7 months** (May 2026 – present)              |
 
-*Tenure total is the table above only.* Before Girmiti: **7-month DevOps internship** at CuriousBee Innovations (Solvio), EdTech — build/deploy support; not counted in total.
+_Tenure total is the table above only._ Before Girmiti: **7-month DevOps internship** at CuriousBee Innovations (Solvio), EdTech — build/deploy support; not counted in total.
 
 Manual-first QA on insurance, education, and payments products; moved to Java UI automation after two years. Current focus: verification engineering for AI gateway and assistant flows (see Skills).
 
@@ -60,7 +59,7 @@ Manual-first QA on insurance, education, and payments products; moved to Java UI
 
 ### QA Engineer — Verification engineering
 
-**Inglodia** · **May 2026 – Present** *(7 months)*
+**Inglodia** · **May 2026 – Present** _(7 months)_
 
 Verification engineering for AI-mediated web apps and an **AI gateway** (routing, tokens, tools).
 
@@ -72,7 +71,7 @@ Verification engineering for AI-mediated web apps and an **AI gateway** (routing
 
 ### QA Automation Engineer
 
-**Girmiti Software Pvt Ltd** — Bengaluru · **May 2024 – April 2025** *(11 months)*
+**Girmiti Software Pvt Ltd** — Bengaluru · **May 2024 – April 2025** _(11 months)_
 
 Payments software (**Geidea Payments LLC**, Verifone, Pine Labs). Automation QA on **onboarding**, **KYC**, and **payment gateway** flows.
 
@@ -82,13 +81,13 @@ Payments software (**Geidea Payments LLC**, Verifone, Pine Labs). Automation QA 
 
 ### DevOps Intern
 
-**CuriousBee Innovations (Solvio)** — *August 2023 – February 2024* *(7 months)* · EdTech startup
+**CuriousBee Innovations (Solvio)** — _August 2023 – February 2024_ _(7 months)_ · EdTech startup
 
 Light CI/build and deployment support on a SaaS teacher platform between Amaravathi and Girmiti; not a separate QA track.
 
 ### QA Engineer
 
-**Amaravathi Infotech Private Ltd** — Hyderabad · **June 2015 – March 2019** *(3 years, 9 months)*
+**Amaravathi Infotech Private Ltd** — Hyderabad · **June 2015 – March 2019** _(3 years, 9 months)_
 
 IT services for **India First Life Insurance** and **Infinity Learn**.
 
