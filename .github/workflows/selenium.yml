@@ -1,0 +1,66 @@
+name: Selenium E2E
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: selenium-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selenium-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      CI: true
+      JWT_SECRET: ci-github-actions-secret
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Install Chrome (for Selenium)
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Run Selenium CI pipeline
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SELENIUM_REPORT_DIR: ${{ github.workspace }}/docs/qa/reports/gha-${{ github.run_id }}
+        run: |
+          chmod +x scripts/run-selenium-ci.sh scripts/run-selenium-smoke.sh
+          bash scripts/run-selenium-ci.sh
+
+      - name: Publish Cucumber JUnit results
+        uses: dorny/test-reporter@v1
+        if: success() || failure()
+        with:
+          name: Selenium Cucumber
+          path: "**/cucumber.junit.xml"
+          reporter: java-junit
+
+      - name: Upload Selenium HTML report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selenium-report-${{ github.run_id }}
+          path: |
+            docs/qa/reports/**/selenium/
+            tests/selenium-java/target/cucumber-reports/
+            tests/selenium-java/target/screenshots/
+          retention-days: 14

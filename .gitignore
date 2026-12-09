@@ -12,8 +12,25 @@ __pycache__/
 .mypy_cache/
 
 # Node
+node_modules/
 frontend/node_modules/
 frontend/dist/
+frontend/playwright-report/
+frontend/playwright-junit.xml
+frontend/test-results/
+
+# QA reports
+docs/qa/reports/run-*/
+docs/qa/reports/latest
+docs/qa/reports/local/
+docs/qa/reports/local-test/
+docs/qa/reports/playwright-screenshots/
+docs/qa/reports/ci-*/
+docs/qa/reports/gha-*/
+docs/qa/reports/jenkins-*/
+
+# Java QA
+tests/selenium-java/target/
 
 # OS / IDE
 .DS_Store

@@ -323,7 +323,7 @@ Also worth knowing: **OpenAI Agents SDK** (lightweight agents, handoffs, and gua
 - **Chat returns 503.** `OPENAI_API_KEY` is not set in `.env`.
 - **Tools list is empty at first.** The MCP servers start in the background; the first request waits up to 90 seconds for them. Check `GET /api/chat/tools?engine=openai`.
 - **CORS error in the browser.** Add your origin to `CORS_ORIGINS` and restart the API.
-- **No RAG and no automated test suite yet.**
+- See [`docs/plans/portal_qa_automation.plan.md`](docs/plans/portal_qa_automation.plan.md) for QA (`make test-qa`, Gherkin, Newman, Playwright, Selenium).
 
 ---
 
@@ -331,3 +331,4 @@ Also worth knowing: **OpenAI Agents SDK** (lightweight agents, handoffs, and gua
 
 - [`docs/GENAI_FRAMEWORKS_GUIDE.md`](docs/GENAI_FRAMEWORKS_GUIDE.md): models, prompts, embeddings, vector databases, RAG, tools, MCP, LangChain, LangGraph, LangSmith, with runnable examples.
 - [`docs/plans/workspace_auth_app.plan.md`](docs/plans/workspace_auth_app.plan.md): the original build plan for the auth app.
+- [`docs/plans/portal_qa_automation.plan.md`](docs/plans/portal_qa_automation.plan.md): Gherkin, Newman, Selenium+TestNG+Cucumber, Playwright, and consolidated QA reports.

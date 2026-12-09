@@ -58,4 +58,5 @@ app.include_router(chat.router)
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok"}
+    """Liveness probe; `openai_configured` reflects backend .env (restart uvicorn after changing .env)."""
+    return {"status": "ok", "openai_configured": bool(settings.openai_api_key)}

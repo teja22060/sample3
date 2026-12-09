@@ -1,0 +1,11 @@
+{
+  "name": "sample3-qa",
+  "private": true,
+  "scripts": {
+    "test:api": "node scripts/run-newman.mjs"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "1.23.1"
+  }
+}
