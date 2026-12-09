@@ -23,6 +23,7 @@ frontend/playwright-report/
 frontend/test-results/
 frontend/blob-report/
 tests/selenium-java/target/
+docs/qa/reports/
 
 # OS / IDE
 .DS_Store
