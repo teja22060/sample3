@@ -15,6 +15,9 @@ __pycache__/
 frontend/node_modules/
 frontend/dist/
 
+# Resume PDF build artifact
+docs/.Anusha_Kalla_Resume_print.html
+
 # OS / IDE
 .DS_Store
 *.log
