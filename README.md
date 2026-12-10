@@ -109,7 +109,9 @@ cp .env.example .env        # then set OPENAI_API_KEY and change JWT_SECRET
 make dev
 ```
 
-`make dev` creates the Python venv (first run), installs npm packages, starts Postgres, runs Alembic migrations, then runs the API and the UI together. Press Ctrl+C to stop both.
+On Windows, the repo includes `make.cmd` (wired to `dev.ps1`). In Cursor/VS Code, open a **new** integrated terminal so `PATH` includes the project folder, then `make dev` works like on macOS/Linux. Outside the editor, use `.\make.cmd dev` or `powershell -ExecutionPolicy Bypass -File .\dev.ps1`.
+
+`make dev` (or `.\dev.ps1`) creates the Python venv (first run), installs npm packages, starts Postgres, runs Alembic migrations, then runs the API and the UI together. Press Ctrl+C to stop both. Stop Postgres with `make stop` or `.\dev.ps1 -Target stop`.
 
 | Service | URL |
 |---|---|
@@ -323,7 +325,52 @@ Also worth knowing: **OpenAI Agents SDK** (lightweight agents, handoffs, and gua
 - **Chat returns 503.** `OPENAI_API_KEY` is not set in `.env`.
 - **Tools list is empty at first.** The MCP servers start in the background; the first request waits up to 90 seconds for them. Check `GET /api/chat/tools?engine=openai`.
 - **CORS error in the browser.** Add your origin to `CORS_ORIGINS` and restart the API.
-- **No RAG and no automated test suite yet.**
+- **No RAG layer yet.**
+
+---
+
+## QA automation
+
+End-to-end tests use one Gherkin source (`tests/bdd/features/`), Newman for the API, and both Playwright and Selenium+TestNG+Cucumber for the UI. See [`docs/qa/test-plan.md`](docs/qa/test-plan.md) and the full design in [`docs/plans/full_qa_automation.plan.md`](docs/plans/full_qa_automation.plan.md).
+
+**Prerequisites:** App running (`.\make.cmd dev` or `make dev`), Node.js for Playwright, JDK 11+ for Selenium. Newman runs via `npx`. If Maven is not installed, `run-qa-suite.ps1` downloads portable Maven into `.tools/` (gitignored).
+
+```powershell
+# One command: start stack + full headless smoke QA (same as CI), then stop API/UI
+.\make.cmd dev-qa
+
+# Smoke suite (default): Newman + Playwright + Selenium, skips @requires-openai
+# (requires .\make.cmd dev in another terminal)
+.\make.cmd test-qa
+# Fuller UI/API Gherkin (no @api-only): 
+.\make.cmd test-qa regression
+# Report: tests/reports/consolidated/index.html
+```
+
+Individual layers:
+
+```powershell
+npx newman run postman/workspace-auth.postman_collection.json -e postman/local.postman_environment.json
+cd tests/playwright && npm install && npm run test:smoke
+cd tests/selenium-java && mvn test
+```
+
+Selenium uses the same Gherkin files as Playwright (`tests/bdd/features/`). Optional: install [Maven](https://maven.apache.org/) globally instead of using the automatic `.tools/` bootstrap.
+
+**Why you do not see a browser window:** UI tests drive Chrome in **headless** mode by default (faster, CI-friendly). They still open `http://localhost:5173` inside that invisible browser. To watch the app while tests run:
+
+```powershell
+# Terminal 1 — API + UI + Postgres (leave running)
+.\make.cmd dev
+
+# Terminal 2 — visible Chrome
+$env:HEADED = "1"
+.\make.cmd test-qa
+```
+
+**Why tests fail with "UI not reachable":** `test-qa` does **not** start the app. Newman/Playwright/Selenium only check that `http://localhost:8000` and `http://localhost:5173` respond. Start `.\make.cmd dev` first.
+
+**Screenshots:** On failure, PNGs are saved under `tests/reports/raw/playwright/screenshots/` and `tests/reports/raw/selenium/screenshots/`. Set `$env:SCREENSHOT_ALWAYS = "1"` to capture after every scenario (useful with `HEADED=1`).
 
 ---
 

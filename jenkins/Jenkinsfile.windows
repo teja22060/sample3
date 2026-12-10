@@ -1,0 +1,78 @@
+// Windows Jenkins agent: uses existing PowerShell orchestrator (visible browser optional).
+pipeline {
+  agent any
+
+  options {
+    timestamps()
+    buildDiscarder(logRotator(numToKeepStr: '30'))
+    timeout(time: 60, unit: 'MINUTES')
+  }
+
+  environment {
+    HEADED = '0'
+    SCREENSHOT_ALWAYS = '1'
+  }
+
+  stages {
+    stage('Checkout') {
+      steps {
+        checkout scm
+      }
+    }
+
+    stage('Setup & infra') {
+      steps {
+        powershell '''
+          powershell -NoProfile -ExecutionPolicy Bypass -File ./dev.ps1 -Target setup
+          powershell -NoProfile -ExecutionPolicy Bypass -File ./dev.ps1 -Target infra
+          powershell -NoProfile -ExecutionPolicy Bypass -File ./dev.ps1 -Target migrate
+        '''
+      }
+    }
+
+    stage('Start API & UI') {
+      steps {
+        powershell '''
+          $backend = Start-Process -FilePath "backend\\.venv\\Scripts\\uvicorn.exe" `
+            -ArgumentList "app.main:app","--host","0.0.0.0","--port","8000" `
+            -WorkingDirectory "backend" -PassThru
+          $frontend = Start-Process -FilePath "cmd.exe" `
+            -ArgumentList "/c","npm run dev -- --host 127.0.0.1 --port 5173" `
+            -WorkingDirectory "frontend" -PassThru
+          "backend=$($backend.Id)" | Out-File tests\\reports\\raw\\pids.txt -Encoding ascii
+          "frontend=$($frontend.Id)" | Add-Content tests\\reports\\raw\\pids.txt
+          $deadline = (Get-Date).AddMinutes(3)
+          do {
+            $okApi = $false; $okUi = $false
+            try { $okApi = (Invoke-WebRequest http://127.0.0.1:8000/api/health -UseBasicParsing -TimeoutSec 3).StatusCode -eq 200 } catch {}
+            try { $okUi = (Invoke-WebRequest http://127.0.0.1:5173/login -UseBasicParsing -TimeoutSec 3).StatusCode -eq 200 } catch {}
+            if ($okApi -and $okUi) { break }
+            Start-Sleep -Seconds 2
+          } while ((Get-Date) -lt $deadline)
+          if (-not ($okApi -and $okUi)) { throw "API/UI not ready" }
+        '''
+      }
+    }
+
+    stage('Run QA suite') {
+      steps {
+        powershell 'powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/run-qa-suite.ps1'
+      }
+    }
+  }
+
+  post {
+    always {
+      junit allowEmptyResults: true, testResults: 'tests/reports/consolidated/junit-merged.xml'
+      archiveArtifacts artifacts: 'tests/reports/**/*', allowEmptyArchive: true
+      powershell '''
+        if (Test-Path tests\\reports\\raw\\pids.txt) {
+          Get-Content tests\\reports\\raw\\pids.txt | ForEach-Object {
+            if ($_ -match "=(\\d+)") { Stop-Process -Id $Matches[1] -Force -ErrorAction SilentlyContinue }
+          }
+        }
+        powershell -NoProfile -ExecutionPolicy Bypass -File ./dev.ps1 -Target stop
+      '''
+    }
+  }
+}

@@ -100,7 +100,7 @@ export function AppLayout() {
         <div className="space-y-3 p-4">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="w-full justify-between bg-background">
+              <Button variant="outline" className="w-full justify-between bg-background" data-testid="workspace-switcher">
                 <span className="truncate">{activeMembership?.workspace_name ?? "Select workspace"}</span>
                 <ChevronDown className="size-4 opacity-60" />
               </Button>
@@ -122,6 +122,7 @@ export function AppLayout() {
             <div className="flex gap-2">
               <Input
                 placeholder="New workspace"
+                data-testid="create-workspace-input"
                 value={createName}
                 onChange={(e) => setCreateName(e.target.value)}
               />
@@ -135,38 +136,43 @@ export function AppLayout() {
             <Label className="text-xs text-muted-foreground">Join with code</Label>
             <Input
               placeholder="ABCDEF12"
+              data-testid="join-code-input"
               value={joinCode}
               onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
             />
-            <Button type="submit" variant="secondary" className="w-full" disabled={busy}>
+            <Button type="submit" variant="secondary" className="w-full" disabled={busy} data-testid="join-workspace-submit">
               Join workspace
             </Button>
           </form>
-          {msg ? <p className="text-xs text-destructive">{msg}</p> : null}
+          {msg ? (
+            <p className="text-xs text-destructive" data-testid="shell-error">
+              {msg}
+            </p>
+          ) : null}
         </div>
 
         <Separator />
 
-        <nav className="flex flex-1 flex-col gap-1 p-3">
-          <NavLink to="/dashboard" className={navClass}>
+        <nav className="flex flex-1 flex-col gap-1 p-3" data-testid="app-nav">
+          <NavLink to="/dashboard" className={navClass} data-testid="nav-dashboard">
             <LayoutDashboard className="size-4" />
             Dashboard
           </NavLink>
-          <NavLink to="/chat" className={navClass}>
+          <NavLink to="/chat" className={navClass} data-testid="nav-chat-openai">
             <MessageSquare className="size-4" />
             Chat · OpenAI
           </NavLink>
-          <NavLink to="/langgraph" className={navClass}>
+          <NavLink to="/langgraph" className={navClass} data-testid="nav-chat-langgraph">
             <Workflow className="size-4" />
             Chat · LangGraph
           </NavLink>
           {isAdmin ? (
             <>
-              <NavLink to="/users" className={navClass}>
+              <NavLink to="/users" className={navClass} data-testid="nav-users">
                 <Users className="size-4" />
                 Users
               </NavLink>
-              <NavLink to="/workspace" className={navClass}>
+              <NavLink to="/workspace" className={navClass} data-testid="nav-workspace">
                 <Settings2 className="size-4" />
                 Workspace
               </NavLink>
@@ -199,7 +205,7 @@ export function AppLayout() {
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="rounded-full" aria-label="Profile menu">
+              <Button variant="ghost" size="icon" className="rounded-full" aria-label="Profile menu" data-testid="profile-menu">
                 <Avatar className="size-8">
                   <AvatarFallback>{initials}</AvatarFallback>
                 </Avatar>
@@ -213,7 +219,7 @@ export function AppLayout() {
                 </div>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={onLogout}>
+              <DropdownMenuItem onClick={onLogout} data-testid="logout">
                 <LogOut className="size-4" />
                 Logout
               </DropdownMenuItem>

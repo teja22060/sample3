@@ -1,7 +1,13 @@
+import logging
+import shutil
 from functools import lru_cache
 from pathlib import Path
+from typing import Self
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+logger = logging.getLogger(__name__)
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
@@ -25,6 +31,15 @@ class Settings(BaseSettings):
     chat_max_tool_rounds: int = 5
     chat_history_limit: int = 60
     mcp_enabled: bool = True
+
+    @model_validator(mode="after")
+    def _disable_mcp_without_uvx(self) -> Self:
+        if self.mcp_enabled and shutil.which("uvx") is None:
+            logger.info(
+                "uvx not on PATH; MCP tools disabled. Install uv (https://docs.astral.sh/uv/) or set MCP_ENABLED=false."
+            )
+            self.mcp_enabled = False
+        return self
 
     @property
     def cors_origin_list(self) -> list[str]:

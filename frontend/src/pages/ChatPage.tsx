@@ -89,7 +89,7 @@ function AssistantBubble({ turn }: { turn: Extract<Turn, { role: "assistant" }> 
         <ToolBadge key={t.id} run={t} />
       ))}
       {turn.content ? (
-        <div className="prose-chat max-w-[85%] rounded-2xl bg-muted px-4 py-2 text-sm">
+        <div className="prose-chat max-w-[85%] rounded-2xl bg-muted px-4 py-2 text-sm" data-testid="assistant-reply">
           <Markdown
             components={{
               a: ({ node: _node, ...props }) => (
@@ -337,6 +337,7 @@ export function ChatPage({ engine }: { engine: ChatEngine }) {
           <Button
             className="w-full"
             variant="outline"
+            data-testid="new-chat"
             onClick={() => {
               abortRef.current?.abort()
               navigate(base)
@@ -353,6 +354,8 @@ export function ChatPage({ engine }: { engine: ChatEngine }) {
           {conversations.map((c) => (
             <div
               key={c.id}
+              data-testid="conversation-item"
+              data-conversation-title={c.title}
               className={cn(
                 "group flex items-center gap-1 rounded-md px-2 py-1.5 text-sm hover:bg-muted",
                 c.id === conversationId && "bg-muted font-medium",
@@ -418,7 +421,7 @@ export function ChatPage({ engine }: { engine: ChatEngine }) {
         <div className="flex-1 overflow-y-auto">
           <div className="mx-auto flex max-w-3xl flex-col gap-4 p-6">
             {turns.length === 0 ? (
-              <div className="py-24 text-center text-muted-foreground">
+              <div className="py-24 text-center text-muted-foreground" data-testid="chat-empty">
                 <Badge className="mb-3">{ENGINES[engine].label}</Badge>
                 <p className="text-lg font-medium text-foreground">How can I help?</p>
                 <p className="mt-1 text-sm">Ask anything. I can search the web and check the time in any timezone.</p>
@@ -450,6 +453,7 @@ export function ChatPage({ engine }: { engine: ChatEngine }) {
             <form className="flex items-end gap-2" onSubmit={send}>
               <textarea
                 className="max-h-40 min-h-10 flex-1 resize-none rounded-lg border bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                data-testid="chat-composer"
                 placeholder="Message… (Enter to send, Shift+Enter for newline)"
                 rows={1}
                 value={input}
@@ -462,7 +466,13 @@ export function ChatPage({ engine }: { engine: ChatEngine }) {
                   <Square className="size-4" />
                 </Button>
               ) : (
-                <Button type="submit" size="icon-lg" disabled={!input.trim()} aria-label="Send">
+                <Button
+                  type="submit"
+                  size="icon-lg"
+                  disabled={!input.trim()}
+                  aria-label="Send"
+                  data-testid="chat-send"
+                >
                   <Send className="size-4" />
                 </Button>
               )}

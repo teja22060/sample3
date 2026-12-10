@@ -42,11 +42,12 @@ export function LoginPage() {
           <CardDescription>Use your workspace account to continue.</CardDescription>
         </CardHeader>
         <CardContent>
-          <form className="space-y-4" onSubmit={onSubmit}>
+          <form className="space-y-4" onSubmit={onSubmit} data-testid="login-form">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
                 id="email"
+                data-testid="login-email"
                 type="email"
                 autoComplete="email"
                 value={email}
@@ -58,6 +59,7 @@ export function LoginPage() {
               <Label htmlFor="password">Password</Label>
               <Input
                 id="password"
+                data-testid="login-password"
                 type="password"
                 autoComplete="current-password"
                 value={password}
@@ -65,8 +67,12 @@ export function LoginPage() {
                 required
               />
             </div>
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
-            <Button type="submit" className="w-full" disabled={submitting}>
+            {error ? (
+              <p className="text-sm text-destructive" data-testid="login-error">
+                {error}
+              </p>
+            ) : null}
+            <Button type="submit" className="w-full" disabled={submitting} data-testid="login-submit">
               {submitting ? "Signing in…" : "Sign in"}
             </Button>
           </form>
