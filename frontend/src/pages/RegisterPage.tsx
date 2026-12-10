@@ -51,11 +51,12 @@ export function RegisterPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form className="space-y-4" onSubmit={onSubmit}>
+          <form className="space-y-4" onSubmit={onSubmit} data-testid="register-form">
             <div className="space-y-2">
               <Label htmlFor="full_name">Full name</Label>
               <Input
                 id="full_name"
+                data-testid="register-full-name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 required
@@ -65,6 +66,7 @@ export function RegisterPage() {
               <Label htmlFor="email">Email</Label>
               <Input
                 id="email"
+                data-testid="register-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -75,6 +77,7 @@ export function RegisterPage() {
               <Label htmlFor="password">Password</Label>
               <Input
                 id="password"
+                data-testid="register-password"
                 type="password"
                 minLength={8}
                 value={password}
@@ -86,13 +89,18 @@ export function RegisterPage() {
               <Label htmlFor="workspace">Workspace name (optional)</Label>
               <Input
                 id="workspace"
+                data-testid="register-workspace"
                 value={workspaceName}
                 onChange={(e) => setWorkspaceName(e.target.value)}
                 placeholder="My Workspace"
               />
             </div>
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
-            <Button type="submit" className="w-full" disabled={submitting}>
+            {error ? (
+              <p className="text-sm text-destructive" data-testid="register-error">
+                {error}
+              </p>
+            ) : null}
+            <Button type="submit" className="w-full" disabled={submitting} data-testid="register-submit">
               {submitting ? "Creating…" : "Create account"}
             </Button>
           </form>

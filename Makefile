@@ -1,4 +1,4 @@
-.PHONY: help setup infra migrate backend frontend dev stop logs
+.PHONY: help setup infra migrate backend frontend dev dev-qa stop logs test-qa
 
 ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 BACKEND := $(ROOT)/backend
@@ -17,8 +17,10 @@ help:
 	@echo "  make backend  Run FastAPI (uvicorn)"
 	@echo "  make frontend Run Vite dev server"
 	@echo "  make dev      Infra + migrate + backend + frontend in this console"
+	@echo "  make dev-qa   Stack + headless QA (CI-like), then teardown app processes"
 	@echo "  make stop     Stop Docker infra"
 	@echo "  make logs     Tail Postgres container logs"
+	@echo "  make test-qa  Headless QA only (requires make dev in another terminal)"
 
 setup:
 	@test -n "$(PYTHON)" || (echo "Python 3.13+ required"; exit 1)
@@ -64,3 +66,20 @@ stop:
 
 logs:
 	@cd "$(ROOT)" && docker compose logs -f postgres
+
+ifeq ($(OS),Windows_NT)
+# Windows: use dev.ps1 (headless QA integrated with same stack as `make dev`).
+dev-qa:
+	@powershell -NoProfile -ExecutionPolicy Bypass -File "$(ROOT)/dev.ps1" -Target dev-qa
+
+test-qa:
+	@powershell -NoProfile -ExecutionPolicy Bypass -File "$(ROOT)/scripts/run-qa-suite.ps1"
+else
+dev-qa:
+	@chmod +x scripts/ci-*.sh
+	@bash -c 'set -e; trap "bash scripts/ci-stop-stack.sh" EXIT; bash scripts/ci-start-stack.sh; bash scripts/ci-run-qa.sh'
+
+test-qa:
+	@chmod +x scripts/ci-run-qa.sh
+	@bash scripts/ci-run-qa.sh
+endif

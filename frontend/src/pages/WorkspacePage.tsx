@@ -55,7 +55,9 @@ export function WorkspacePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Workspace</h1>
+        <h1 className="text-2xl font-semibold tracking-tight" data-testid="workspace-heading">
+          Workspace
+        </h1>
         <p className="text-muted-foreground">Invite others with the alphanumeric join code</p>
       </div>
 
@@ -69,8 +71,13 @@ export function WorkspacePage() {
         <CardContent className="space-y-4">
           {error ? <p className="text-sm text-destructive">{error}</p> : null}
           <div className="flex gap-2">
-            <Input readOnly value={workspace.join_code} className="font-mono tracking-widest" />
-            <Button type="button" variant="secondary" onClick={() => void copyCode()}>
+            <Input
+              readOnly
+              value={workspace.join_code}
+              className="font-mono tracking-widest"
+              data-testid="join-code-field"
+            />
+            <Button type="button" variant="secondary" onClick={() => void copyCode()} data-testid="copy-join-code">
               {copied ? "Copied" : "Copy"}
             </Button>
           </div>

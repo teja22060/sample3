@@ -1,0 +1,78 @@
+// Declarative pipeline: Newman + Playwright + Selenium on every build (Linux agent recommended).
+pipeline {
+  agent any
+
+  options {
+    timestamps()
+    buildDiscarder(logRotator(numToKeepStr: '30'))
+    timeout(time: 45, unit: 'MINUTES')
+  }
+
+  triggers {
+    cron(env.BRANCH_NAME == 'main' ? 'H H * * *' : '')
+  }
+
+  environment {
+    CUCUMBER_TAGS = '@smoke and not @requires-openai and not @api-only'
+    CI = 'true'
+  }
+
+  stages {
+    stage('Checkout') {
+      steps {
+        checkout scm
+      }
+    }
+
+    stage('Toolchain') {
+      steps {
+        sh '''
+          set -e
+          docker version
+          node --version
+          python3 --version
+          java -version
+          mvn -version
+        '''
+      }
+    }
+
+    stage('QA smoke suite') {
+      steps {
+        sh '''
+          set -e
+          chmod +x scripts/ci-*.sh
+          trap "bash scripts/ci-stop-stack.sh" EXIT
+          bash scripts/ci-start-stack.sh
+          bash scripts/ci-run-qa.sh
+        '''
+      }
+    }
+  }
+
+  post {
+    always {
+      junit allowEmptyResults: true, testResults: 'tests/reports/consolidated/junit-merged.xml'
+      archiveArtifacts artifacts: 'tests/reports/**/*', allowEmptyArchive: true
+      publishHTML(target: [
+        allowMissing: true,
+        alwaysLinkToLastBuild: true,
+        keepAll: true,
+        reportDir: 'tests/reports/consolidated',
+        reportFiles: 'index.html',
+        reportName: 'QA Consolidated Report'
+      ])
+      publishHTML(target: [
+        allowMissing: true,
+        alwaysLinkToLastBuild: true,
+        keepAll: true,
+        reportDir: 'tests/reports/playwright-gallery',
+        reportFiles: 'index.html',
+        reportName: 'Screenshot Gallery'
+      ])
+    }
+    failure {
+      sh 'bash scripts/ci-stop-stack.sh || true'
+    }
+  }
+}

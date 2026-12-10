@@ -1,0 +1,18 @@
+{
+  "name": "workspace-auth-playwright-cucumber",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --import tsx/esm ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs",
+    "test:smoke": "node --import tsx/esm ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags \"@smoke and not @requires-openai and not @api-only\"",
+    "test:regression": "node --import tsx/esm ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.mjs --tags \"@regression and not @requires-openai and not @api-only\""
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.2.0",
+    "@cucumber/pretty-formatter": "^1.0.1",
+    "@playwright/test": "^1.51.0",
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}

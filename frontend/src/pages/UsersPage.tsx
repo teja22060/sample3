@@ -62,7 +62,9 @@ export function UsersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Users</h1>
+        <h1 className="text-2xl font-semibold tracking-tight" data-testid="users-heading">
+          Users
+        </h1>
         <p className="text-muted-foreground">Manage workspace members and roles (admin only)</p>
       </div>
 
@@ -73,7 +75,7 @@ export function UsersPage() {
         </CardHeader>
         <CardContent>
           {error ? <p className="mb-4 text-sm text-destructive">{error}</p> : null}
-          <Table>
+          <Table data-testid="members-table">
             <TableHeader>
               <TableRow>
                 <TableHead>Name</TableHead>
