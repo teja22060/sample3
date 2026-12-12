@@ -9,6 +9,12 @@ UVICORN := $(VENV)/bin/uvicorn
 ALEMBIC := $(VENV)/bin/alembic
 PIP := $(VENV)/bin/pip
 
+SELENIUM := $(ROOT)/tests/selenium-java
+HDFC_MOTOR_SELENIUM := $(ROOT)/tests/selenium-java-hdfc-ergo-motor
+SELENIUM_BASE_URL ?= http://127.0.0.1:5173
+SELENIUM_API_URL ?= http://127.0.0.1:8000
+HDFC_MOTOR_URL ?= https://motor.hdfcergo.com
+
 help:
 	@echo "Targets:"
 	@echo "  make setup    Create venv, install Python + npm deps"
@@ -19,6 +25,11 @@ help:
 	@echo "  make dev      Infra + migrate + backend + frontend in this console"
 	@echo "  make stop     Stop Docker infra"
 	@echo "  make logs     Tail Postgres container logs"
+	@echo "  make test-e2e-selenium      All @selenium Cucumber scenarios (needs dev stack)"
+	@echo "  make test-e2e-selenium-smoke  @smoke @selenium only"
+	@echo "  make test-e2e-selenium-fast @smoke @selenium excluding @chat"
+	@echo "  make test-e2e-hdfc-motor-smoke  HDFC ERGO motor @smoke (external site)"
+	@echo "  make test-e2e-hdfc-motor-calc    HDFC ERGO premium/IDV @calc only"
 
 setup:
 	@test -n "$(PYTHON)" || (echo "Python 3.13+ required"; exit 1)
@@ -64,3 +75,31 @@ stop:
 
 logs:
 	@cd "$(ROOT)" && docker compose logs -f postgres
+
+.PHONY: test-e2e-selenium test-e2e-selenium-smoke test-e2e-selenium-fast test-e2e-hdfc-motor-smoke test-e2e-hdfc-motor-calc test-e2e-hdfc-motor
+
+test-e2e-selenium:
+	@cd "$(SELENIUM)" && mvn -q test -Dtest=RunAllTest \
+		-DbaseUrl="$(SELENIUM_BASE_URL)" -DapiUrl="$(SELENIUM_API_URL)"
+
+test-e2e-selenium-smoke:
+	@cd "$(SELENIUM)" && mvn -q test -Dtest=RunSmokeTest \
+		-DbaseUrl="$(SELENIUM_BASE_URL)" -DapiUrl="$(SELENIUM_API_URL)"
+
+test-e2e-selenium-fast:
+	@cd "$(SELENIUM)" && mvn -q test -Dtest=RunSmokeTest \
+		-DbaseUrl="$(SELENIUM_BASE_URL)" -DapiUrl="$(SELENIUM_API_URL)" \
+		-Dcucumber.filter.tags="@smoke and @selenium and not @chat"
+
+test-e2e-hdfc-motor-smoke:
+	@cd "$(HDFC_MOTOR_SELENIUM)" && mvn -q test -Dtest=RunHdfcErgoMotorSmokeTest \
+		-DmotorBaseUrl="$(HDFC_MOTOR_URL)" -Dheadless=true
+
+test-e2e-hdfc-motor-calc:
+	@cd "$(HDFC_MOTOR_SELENIUM)" && mvn -q test -Dtest=RunHdfcErgoMotorTest \
+		-DmotorBaseUrl="$(HDFC_MOTOR_URL)" \
+		-Dcucumber.filter.tags="@hdfc_ergo and @calc and not @selenium"
+
+test-e2e-hdfc-motor:
+	@cd "$(HDFC_MOTOR_SELENIUM)" && mvn -q test -Dtest=RunHdfcErgoMotorTest \
+		-DmotorBaseUrl="$(HDFC_MOTOR_URL)" -Dheadless=true

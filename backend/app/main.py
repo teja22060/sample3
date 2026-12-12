@@ -58,4 +58,4 @@ app.include_router(chat.router)
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok"}
+    return {"status": "ok", "openai_configured": bool(settings.openai_api_key)}

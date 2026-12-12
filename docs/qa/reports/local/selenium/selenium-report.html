@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Selenium QA Report</title></head><body style="margin:1.5rem"><section id="selenium-report">
+<style>
+#selenium-report{font-family:system-ui,sans-serif;font-size:14px}
+#selenium-report .summary{display:flex;gap:1rem;flex-wrap:wrap;margin:0 0 1rem}
+#selenium-report .card{padding:.75rem 1rem;border-radius:8px;background:#f4f4f5;min-width:8rem}
+#selenium-report .card.fail{background:#fef2f2}
+#selenium-report .card.skip{background:#fffbeb}
+#selenium-report details.scenario{border:1px solid #e4e4e7;border-radius:8px;margin:.5rem 0;padding:.5rem}
+#selenium-report summary{cursor:pointer;list-style:disclosure-closed}
+#selenium-report .badge{font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;margin-right:6px}
+#selenium-report .badge.passed{background:#dcfce7;color:#166534}
+#selenium-report .badge.failed{background:#fee2e2;color:#991b1b}
+#selenium-report .badge.skipped{background:#fef3c7;color:#92400e}
+#selenium-report .meta{color:#71717a;margin-left:8px;font-size:12px}
+#selenium-report .err-hint{color:#b91c1c;font-size:12px;display:block;margin-top:4px}
+#selenium-report table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+#selenium-report th,#selenium-report td{border:1px solid #e4e4e7;padding:4px 8px;text-align:left}
+#selenium-report tr.step-failed td{background:#fef2f2}
+#selenium-report tr.step-skipped td{background:#fffbeb}
+#selenium-report .shot img{max-width:100%;border:1px solid #ccc;margin-top:8px}
+</style>
+<h2>Selenium Cucumber @smoke</h2>
+<div class="summary">
+<div class="card">Scenarios: <strong>24</strong></div>
+<div class="card">Passed: <strong>21</strong></div>
+<div class="card fail">Failed: <strong>0</strong></div>
+<div class="card skip">Skipped: <strong>3</strong></div>
+</div>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Admin signs in with valid credentials</strong>
+<span class="meta">Sign in · 879 ms · @smoke @selenium @admin @TC-AUTH-001 @smoke @selenium</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am on &quot;/login&quot; with no active session</td><td>passed</td><td>168 ms</td></tr><tr class="step-passed"><td>When I enter &quot;admin@example.com&quot; in the &quot;Email&quot; field</td><td>passed</td><td>103 ms</td></tr><tr class="step-passed"><td>And I enter &quot;Test@1234&quot; in the &quot;Password&quot; field</td><td>passed</td><td>34 ms</td></tr><tr class="step-passed"><td>And I click the &quot;Sign in&quot; button</td><td>passed</td><td>30 ms</td></tr><tr class="step-passed"><td>Then the browser URL should be &quot;/dashboard&quot;</td><td>passed</td><td>511 ms</td></tr><tr class="step-passed"><td>And I should see the heading &quot;Dashboard&quot;</td><td>passed</td><td>8 ms</td></tr><tr class="step-passed"><td>And the sidebar should show workspace name &quot;Acme Inc&quot;</td><td>passed</td><td>11 ms</td></tr><tr class="step-passed"><td>And the navigation link &quot;Users&quot; should be visible</td><td>passed</td><td>7 ms</td></tr><tr class="step-passed"><td>And the navigation link &quot;Workspace&quot; should be visible</td><td>passed</td><td>6 ms</td></tr><tr class="step-passed"><td>And local storage should contain key &quot;wa_token&quot; with a non-empty value</td><td>passed</td><td>3 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Member signs in with valid credentials</strong>
+<span class="meta">Sign in · 4870 ms · @smoke @selenium @member @TC-AUTH-002 @smoke @selenium</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am on &quot;/login&quot; with no active session</td><td>passed</td><td>144 ms</td></tr><tr class="step-passed"><td>When I enter &quot;user@example.com&quot; in the &quot;Email&quot; field</td><td>passed</td><td>95 ms</td></tr><tr class="step-passed"><td>And I enter &quot;Test@1234&quot; in the &quot;Password&quot; field</td><td>passed</td><td>34 ms</td></tr><tr class="step-passed"><td>And I click the &quot;Sign in&quot; button</td><td>passed</td><td>28 ms</td></tr><tr class="step-passed"><td>Then the browser URL should be &quot;/dashboard&quot;</td><td>passed</td><td>511 ms</td></tr><tr class="step-passed"><td>And I should see the heading &quot;Dashboard&quot;</td><td>passed</td><td>11 ms</td></tr><tr class="step-passed"><td>And the navigation link &quot;Users&quot; should not be visible</td><td>passed</td><td>2028 ms</td></tr><tr class="step-passed"><td>And the navigation link &quot;Workspace&quot; should not be visible</td><td>passed</td><td>2019 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Invalid password shows error and stays on login</strong>
+<span class="meta">Sign in · 550 ms · @smoke @selenium @TC-AUTH-003 @smoke @selenium</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am on &quot;/login&quot; with no active session</td><td>passed</td><td>154 ms</td></tr><tr class="step-passed"><td>When I enter &quot;admin@example.com&quot; in the &quot;Email&quot; field</td><td>passed</td><td>94 ms</td></tr><tr class="step-passed"><td>And I enter &quot;wrong-password&quot; in the &quot;Password&quot; field</td><td>passed</td><td>38 ms</td></tr><tr class="step-passed"><td>And I click the &quot;Sign in&quot; button</td><td>passed</td><td>26 ms</td></tr><tr class="step-passed"><td>Then the browser URL should be &quot;/login&quot;</td><td>passed</td><td>3 ms</td></tr><tr class="step-passed"><td>And I should see an error message containing &quot;Unauthorized&quot;</td><td>passed</td><td>231 ms</td></tr><tr class="step-passed"><td>And local storage should not contain key &quot;wa_token&quot;</td><td>passed</td><td>3 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Sign in page links to create account</strong>
+<span class="meta">Sign in · 188 ms · @smoke @selenium @TC-AUTH-004 @smoke @selenium</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am on &quot;/login&quot; with no active session</td><td>passed</td><td>144 ms</td></tr><tr class="step-passed"><td>When I follow the link &quot;Create one&quot;</td><td>passed</td><td>26 ms</td></tr><tr class="step-passed"><td>Then the browser URL should be &quot;/register&quot;</td><td>passed</td><td>7 ms</td></tr><tr class="step-passed"><td>And I should see the heading &quot;Create account&quot;</td><td>passed</td><td>12 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Admin logs out from profile menu</strong>
+<span class="meta">Logout · 945 ms · @smoke @selenium @TC-AUTH-020 @smoke @selenium</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;admin@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>850 ms</td></tr><tr class="step-passed"><td>When I open the profile menu</td><td>passed</td><td>48 ms</td></tr><tr class="step-passed"><td>And I click the &quot;Logout&quot; menu item</td><td>passed</td><td>36 ms</td></tr><tr class="step-passed"><td>Then the browser URL should be &quot;/login&quot;</td><td>passed</td><td>2 ms</td></tr><tr class="step-passed"><td>And I should see the heading &quot;Sign in&quot;</td><td>passed</td><td>7 ms</td></tr><tr class="step-passed"><td>And local storage should not contain key &quot;wa_token&quot;</td><td>passed</td><td>2 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Dashboard requires login after logout</strong>
+<span class="meta">Logout · 959 ms · @smoke @selenium @TC-AUTH-021 @smoke @selenium</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;admin@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>821 ms</td></tr><tr class="step-passed"><td>When I open the profile menu</td><td>passed</td><td>51 ms</td></tr><tr class="step-passed"><td>And I click the &quot;Logout&quot; menu item</td><td>passed</td><td>37 ms</td></tr><tr class="step-passed"><td>And I navigate to &quot;/dashboard&quot;</td><td>passed</td><td>46 ms</td></tr><tr class="step-passed"><td>Then the browser URL should be &quot;/login&quot;</td><td>passed</td><td>4 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>User registers with a new email and workspace</strong>
+<span class="meta">Create account · 930 ms · @smoke @selenium @regression @TC-AUTH-010 @smoke @selenium @regression</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am on &quot;/register&quot; with no active session</td><td>passed</td><td>149 ms</td></tr><tr class="step-passed"><td>And I have a unique test email saved as &quot;newUserEmail&quot;</td><td>passed</td><td>0 ms</td></tr><tr class="step-passed"><td>When I enter &quot;QA Tester&quot; in the &quot;Full name&quot; field</td><td>passed</td><td>81 ms</td></tr><tr class="step-passed"><td>And I enter the stored email in the &quot;Email&quot; field</td><td>passed</td><td>56 ms</td></tr><tr class="step-passed"><td>And I enter &quot;Test@1234&quot; in the &quot;Password&quot; field</td><td>passed</td><td>35 ms</td></tr><tr class="step-passed"><td>And I enter &quot;QA Workspace&quot; in the &quot;Workspace name (optional)&quot; field</td><td>passed</td><td>36 ms</td></tr><tr class="step-passed"><td>And I click the &quot;Create account&quot; button</td><td>passed</td><td>30 ms</td></tr><tr class="step-passed"><td>Then the browser URL should be &quot;/dashboard&quot;</td><td>passed</td><td>508 ms</td></tr><tr class="step-passed"><td>And I should see the heading &quot;Dashboard&quot;</td><td>passed</td><td>10 ms</td></tr><tr class="step-passed"><td>And the sidebar should show workspace name &quot;QA Workspace&quot;</td><td>passed</td><td>14 ms</td></tr><tr class="step-passed"><td>And the navigation link &quot;Users&quot; should be visible</td><td>passed</td><td>8 ms</td></tr><tr class="step-passed"><td>And local storage should contain key &quot;wa_token&quot; with a non-empty value</td><td>passed</td><td>2 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Duplicate email shows registration error</strong>
+<span class="meta">Create account · 398 ms · @smoke @selenium @regression @TC-AUTH-011 @smoke @selenium @regression</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am on &quot;/register&quot; with no active session</td><td>passed</td><td>157 ms</td></tr><tr class="step-passed"><td>When I enter &quot;Existing User&quot; in the &quot;Full name&quot; field</td><td>passed</td><td>102 ms</td></tr><tr class="step-passed"><td>And I enter &quot;admin@example.com&quot; in the &quot;Email&quot; field</td><td>passed</td><td>48 ms</td></tr><tr class="step-passed"><td>And I enter &quot;Test@1234&quot; in the &quot;Password&quot; field</td><td>passed</td><td>40 ms</td></tr><tr class="step-passed"><td>And I click the &quot;Create account&quot; button</td><td>passed</td><td>29 ms</td></tr><tr class="step-passed"><td>Then the browser URL should be &quot;/register&quot;</td><td>passed</td><td>3 ms</td></tr><tr class="step-passed"><td>And I should see an error message containing &quot;already registered&quot;</td><td>passed</td><td>20 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario skipped">
+<summary><span class="badge skipped">SKIPPED</span> <strong>Admin uses LangGraph chat engine</strong>
+<span class="meta">Chat — LangGraph engine · 1919 ms · @smoke @selenium @chat @admin @TC-CHAT-010 @smoke @selenium @chat</span>
+<span class="err-hint">org.testng.SkipException: Chat UI error: OpenAI API key is invalid. Check OPENAI_API_KEY in .env.</span></summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;admin@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>804 ms</td></tr><tr class="step-passed"><td>When I open &quot;/langgraph&quot;</td><td>passed</td><td>42 ms</td></tr><tr class="step-passed"><td>Then I should see chat engine tab &quot;LangGraph&quot; selected</td><td>passed</td><td>69 ms</td></tr><tr class="step-passed"><td>And I click the &quot;New chat&quot; button</td><td>passed</td><td>37 ms</td></tr><tr class="step-passed"><td>When I send chat message &quot;Say hello in one short sentence.&quot;</td><td>passed</td><td>268 ms</td></tr><tr class="step-skipped"><td>Then the chat should show an assistant reply with non-empty text</td><td>skipped</td><td>699 ms</td></tr><tr class="step-skipped"><td>And chat streaming should be complete</td><td>skipped</td><td>0 ms</td></tr></tbody></table>
+<p class="shot"><img alt="screenshot" src="screenshots/Admin_uses_LangGraph_chat_engine.png" onerror="this.style.display='none'"/></p>
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Engine tabs switch between OpenAI and LangGraph routes</strong>
+<span class="meta">Chat — LangGraph engine · 1015 ms · @smoke @selenium @chat @admin @TC-CHAT-011 @smoke @selenium @chat</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;admin@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>813 ms</td></tr><tr class="step-passed"><td>When I open &quot;/chat&quot;</td><td>passed</td><td>47 ms</td></tr><tr class="step-passed"><td>And I click the chat engine tab &quot;LangGraph&quot;</td><td>passed</td><td>91 ms</td></tr><tr class="step-passed"><td>Then the browser URL should be &quot;/langgraph&quot;</td><td>passed</td><td>2 ms</td></tr><tr class="step-passed"><td>When I click the chat engine tab &quot;OpenAI SDK&quot;</td><td>passed</td><td>59 ms</td></tr><tr class="step-passed"><td>Then the browser URL should be &quot;/chat&quot;</td><td>passed</td><td>2 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario skipped">
+<summary><span class="badge skipped">SKIPPED</span> <strong>Admin starts OpenAI chat and receives a reply</strong>
+<span class="meta">Chat — OpenAI SDK engine · 1470 ms · @smoke @selenium @chat @admin @TC-CHAT-001 @smoke @selenium @chat</span>
+<span class="err-hint">org.testng.SkipException: Chat UI error: OpenAI API key is invalid. Check OPENAI_API_KEY in .env.</span></summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;admin@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>831 ms</td></tr><tr class="step-passed"><td>When I open &quot;/chat&quot;</td><td>passed</td><td>44 ms</td></tr><tr class="step-passed"><td>Then I should see chat engine tab &quot;OpenAI SDK&quot; selected</td><td>passed</td><td>77 ms</td></tr><tr class="step-passed"><td>And I click the &quot;New chat&quot; button</td><td>passed</td><td>31 ms</td></tr><tr class="step-passed"><td>When I send chat message &quot;Say hello in one word.&quot;</td><td>passed</td><td>156 ms</td></tr><tr class="step-skipped"><td>Then the chat should show an assistant reply with non-empty text</td><td>skipped</td><td>331 ms</td></tr><tr class="step-skipped"><td>And chat streaming should be complete</td><td>skipped</td><td>0 ms</td></tr></tbody></table>
+<p class="shot"><img alt="screenshot" src="screenshots/Admin_starts_OpenAI_chat_and_receives_a_reply.png" onerror="this.style.display='none'"/></p>
+</details>
+<details class="scenario skipped">
+<summary><span class="badge skipped">SKIPPED</span> <strong>Time tool prompt shows tool activity when MCP is enabled</strong>
+<span class="meta">Chat — OpenAI SDK engine · 1554 ms · @smoke @selenium @chat @admin @TC-CHAT-002 @smoke @selenium @chat</span>
+<span class="err-hint">org.testng.SkipException: Chat UI error: OpenAI API key is invalid. Check OPENAI_API_KEY in .env.</span></summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;admin@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>814 ms</td></tr><tr class="step-passed"><td>When I open &quot;/chat&quot;</td><td>passed</td><td>35 ms</td></tr><tr class="step-passed"><td>And I click the &quot;New chat&quot; button</td><td>passed</td><td>115 ms</td></tr><tr class="step-passed"><td>When I send chat message &quot;What time is it in UTC? Use the time tool.&quot;</td><td>passed</td><td>192 ms</td></tr><tr class="step-skipped"><td>Then the chat should show at least one tool badge</td><td>skipped</td><td>398 ms</td></tr><tr class="step-skipped"><td>And the chat should show an assistant reply with non-empty text</td><td>skipped</td><td>0 ms</td></tr><tr class="step-skipped"><td>And chat streaming should be complete</td><td>skipped</td><td>0 ms</td></tr></tbody></table>
+<p class="shot"><img alt="screenshot" src="screenshots/Time_tool_prompt_shows_tool_activity_when_MCP_is_enabled.png" onerror="this.style.display='none'"/></p>
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Admin sees dashboard stat cards and recent members</strong>
+<span class="meta">Dashboard statistics · 976 ms · @smoke @selenium @admin @TC-DASH-001 @smoke @selenium</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;admin@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>809 ms</td></tr><tr class="step-passed"><td>When I open &quot;/dashboard&quot;</td><td>passed</td><td>43 ms</td></tr><tr class="step-passed"><td>Then I should see the heading &quot;Dashboard&quot;</td><td>passed</td><td>63 ms</td></tr><tr class="step-passed"><td>And I should see the stat card &quot;Total members&quot;</td><td>passed</td><td>9 ms</td></tr><tr class="step-passed"><td>And I should see the stat card &quot;Admins&quot;</td><td>passed</td><td>10 ms</td></tr><tr class="step-passed"><td>And I should see the stat card &quot;Members&quot;</td><td>passed</td><td>7 ms</td></tr><tr class="step-passed"><td>And I should see the stat card &quot;My workspaces&quot;</td><td>passed</td><td>8 ms</td></tr><tr class="step-passed"><td>And I should see the table section &quot;Recent members&quot;</td><td>passed</td><td>13 ms</td></tr><tr class="step-passed"><td>And the stat card &quot;Total members&quot; should show a value greater than &quot;0&quot;</td><td>passed</td><td>15 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Member sees the same dashboard overview</strong>
+<span class="meta">Dashboard statistics · 917 ms · @smoke @selenium @member @TC-DASH-002 @smoke @selenium</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;user@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>797 ms</td></tr><tr class="step-passed"><td>When I open &quot;/dashboard&quot;</td><td>passed</td><td>44 ms</td></tr><tr class="step-passed"><td>Then I should see the heading &quot;Dashboard&quot;</td><td>passed</td><td>63 ms</td></tr><tr class="step-passed"><td>And I should see the stat card &quot;Total members&quot;</td><td>passed</td><td>7 ms</td></tr><tr class="step-passed"><td>And I should see the table section &quot;Recent members&quot;</td><td>passed</td><td>7 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Admin sees full application navigation</strong>
+<span class="meta">Role-based navigation · 948 ms · @smoke @selenium @admin @TC-RBAC-001 @smoke @selenium</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;admin@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>806 ms</td></tr><tr class="step-passed"><td>When I open &quot;/dashboard&quot;</td><td>passed</td><td>51 ms</td></tr><tr class="step-passed"><td>Then the navigation link &quot;Dashboard&quot; should be visible</td><td>passed</td><td>66 ms</td></tr><tr class="step-passed"><td>And the navigation link &quot;Chat · OpenAI&quot; should be visible</td><td>passed</td><td>6 ms</td></tr><tr class="step-passed"><td>And the navigation link &quot;Chat · LangGraph&quot; should be visible</td><td>passed</td><td>7 ms</td></tr><tr class="step-passed"><td>And the navigation link &quot;Users&quot; should be visible</td><td>passed</td><td>7 ms</td></tr><tr class="step-passed"><td>And the navigation link &quot;Workspace&quot; should be visible</td><td>passed</td><td>6 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Member sees chat and dashboard without admin links</strong>
+<span class="meta">Role-based navigation · 5001 ms · @smoke @selenium @member @TC-RBAC-002 @smoke @selenium</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;user@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>808 ms</td></tr><tr class="step-passed"><td>When I open &quot;/dashboard&quot;</td><td>passed</td><td>51 ms</td></tr><tr class="step-passed"><td>Then the navigation link &quot;Dashboard&quot; should be visible</td><td>passed</td><td>30 ms</td></tr><tr class="step-passed"><td>And the navigation link &quot;Chat · OpenAI&quot; should be visible</td><td>passed</td><td>10 ms</td></tr><tr class="step-passed"><td>And the navigation link &quot;Chat · LangGraph&quot; should be visible</td><td>passed</td><td>8 ms</td></tr><tr class="step-passed"><td>And the navigation link &quot;Users&quot; should not be visible</td><td>passed</td><td>2039 ms</td></tr><tr class="step-passed"><td>And the navigation link &quot;Workspace&quot; should not be visible</td><td>passed</td><td>2054 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Admin sees members table with seeded users</strong>
+<span class="meta">Workspace members (Users page) · 1084 ms · @smoke @selenium @regression @admin @TC-USR-001 @smoke @selenium @regression</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;admin@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>956 ms</td></tr><tr class="step-passed"><td>When I open &quot;/users&quot;</td><td>passed</td><td>40 ms</td></tr><tr class="step-passed"><td>Then I should see the heading &quot;Users&quot;</td><td>passed</td><td>63 ms</td></tr><tr class="step-passed"><td>And I should see the table column &quot;Name&quot;</td><td>passed</td><td>7 ms</td></tr><tr class="step-passed"><td>And I should see the table column &quot;Email&quot;</td><td>passed</td><td>7 ms</td></tr><tr class="step-passed"><td>And I should see the table column &quot;Role&quot;</td><td>passed</td><td>6 ms</td></tr><tr class="step-passed"><td>And I should see table cell containing &quot;user@example.com&quot;</td><td>passed</td><td>6 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Admin sees Make admin for member role row</strong>
+<span class="meta">Workspace members (Users page) · 1027 ms · @smoke @selenium @regression @admin @TC-USR-002 @smoke @selenium @regression</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;admin@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>911 ms</td></tr><tr class="step-passed"><td>When I open &quot;/users&quot;</td><td>passed</td><td>48 ms</td></tr><tr class="step-passed"><td>Then I should see the button &quot;Make admin&quot; for member &quot;user@example.com&quot;</td><td>passed</td><td>67 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Member cannot open Users page via URL</strong>
+<span class="meta">Workspace members (Users page) · 1433 ms · @smoke @selenium @regression @member @TC-USR-003 @smoke @selenium @regression</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;user@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>873 ms</td></tr><tr class="step-passed"><td>When I open &quot;/users&quot;</td><td>passed</td><td>45 ms</td></tr><tr class="step-passed"><td>Then the browser URL should be &quot;/dashboard&quot;</td><td>passed</td><td>516 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Admin sees join code on workspace page</strong>
+<span class="meta">Workspace join code settings · 1095 ms · @smoke @selenium @admin @TC-WS-010 @smoke @selenium</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;admin@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>901 ms</td></tr><tr class="step-passed"><td>When I open &quot;/workspace&quot;</td><td>passed</td><td>98 ms</td></tr><tr class="step-passed"><td>Then I should see the heading &quot;Workspace&quot;</td><td>passed</td><td>63 ms</td></tr><tr class="step-passed"><td>And I should see the join code input with a value length at least 4</td><td>passed</td><td>12 ms</td></tr><tr class="step-passed"><td>And I should see the button &quot;Copy&quot;</td><td>passed</td><td>8 ms</td></tr><tr class="step-passed"><td>And I should see the button &quot;Regenerate join code&quot;</td><td>passed</td><td>13 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Admin can copy join code</strong>
+<span class="meta">Workspace join code settings · 1043 ms · @smoke @selenium @admin @TC-WS-011 @smoke @selenium</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;admin@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>864 ms</td></tr><tr class="step-passed"><td>When I open &quot;/workspace&quot;</td><td>passed</td><td>39 ms</td></tr><tr class="step-passed"><td>And I click the &quot;Copy&quot; button</td><td>passed</td><td>78 ms</td></tr><tr class="step-passed"><td>Then I should see the button &quot;Copied&quot;</td><td>passed</td><td>62 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Member is redirected from workspace settings URL</strong>
+<span class="meta">Workspace join code settings · 1405 ms · @smoke @selenium @member @TC-WS-012 @smoke @selenium</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;user@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>849 ms</td></tr><tr class="step-passed"><td>When I open &quot;/workspace&quot;</td><td>passed</td><td>46 ms</td></tr><tr class="step-passed"><td>Then the browser URL should be &quot;/dashboard&quot;</td><td>passed</td><td>510 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Workspace switcher shows Acme Inc for seeded admin</strong>
+<span class="meta">Workspace sidebar shell · 970 ms · @smoke @selenium @regression @admin @TC-WS-001 @smoke @selenium @regression</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;admin@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>854 ms</td></tr><tr class="step-passed"><td>When I open &quot;/dashboard&quot;</td><td>passed</td><td>40 ms</td></tr><tr class="step-passed"><td>Then the sidebar should show workspace name &quot;Acme Inc&quot;</td><td>passed</td><td>69 ms</td></tr><tr class="step-passed"><td>And the header should show role badge &quot;admin&quot;</td><td>passed</td><td>7 ms</td></tr></tbody></table>
+
+</details>
+<details class="scenario passed">
+<summary><span class="badge passed">PASSED</span> <strong>Sidebar shows join workspace control</strong>
+<span class="meta">Workspace sidebar shell · 991 ms · @smoke @selenium @regression @admin @TC-WS-002 @smoke @selenium @regression</span>
+</summary>
+<table><thead><tr><th>Step</th><th>Status</th><th>Duration</th></tr></thead><tbody><tr class="step-passed"><td>Given I am logged in as &quot;admin@example.com&quot; with password &quot;Test@1234&quot;</td><td>passed</td><td>878 ms</td></tr><tr class="step-passed"><td>When I open &quot;/dashboard&quot;</td><td>passed</td><td>42 ms</td></tr><tr class="step-passed"><td>Then I should see the button &quot;Join workspace&quot;</td><td>passed</td><td>65 ms</td></tr><tr class="step-passed"><td>And I should see the field label &quot;Join with code&quot;</td><td>passed</td><td>7 ms</td></tr></tbody></table>
+
+</details>
+</section></body></html>

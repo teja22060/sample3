@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="57.439" tests="24" skipped="3" failures="0" errors="0">
+<testcase classname="Sign in" name="Admin signs in with valid credentials" time="2.809">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am on "/login" with no active session...............................passed
+When I enter "admin@example.com" in the "Email" field.......................passed
+And I enter "Test@1234" in the "Password" field.............................passed
+And I click the "Sign in" button............................................passed
+Then the browser URL should be "/dashboard".................................passed
+And I should see the heading "Dashboard"....................................passed
+And the sidebar should show workspace name "Acme Inc".......................passed
+And the navigation link "Users" should be visible...........................passed
+And the navigation link "Workspace" should be visible.......................passed
+And local storage should contain key "wa_token" with a non-empty value......passed
+]]></system-out>
+</testcase>
+<testcase classname="Sign in" name="Member signs in with valid credentials" time="5.858">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am on "/login" with no active session...............................passed
+When I enter "user@example.com" in the "Email" field........................passed
+And I enter "Test@1234" in the "Password" field.............................passed
+And I click the "Sign in" button............................................passed
+Then the browser URL should be "/dashboard".................................passed
+And I should see the heading "Dashboard"....................................passed
+And the navigation link "Users" should not be visible.......................passed
+And the navigation link "Workspace" should not be visible...................passed
+]]></system-out>
+</testcase>
+<testcase classname="Sign in" name="Invalid password shows error and stays on login" time="1.532">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am on "/login" with no active session...............................passed
+When I enter "admin@example.com" in the "Email" field.......................passed
+And I enter "wrong-password" in the "Password" field........................passed
+And I click the "Sign in" button............................................passed
+Then the browser URL should be "/login".....................................passed
+And I should see an error message containing "Unauthorized".................passed
+And local storage should not contain key "wa_token".........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Sign in" name="Sign in page links to create account" time="1.143">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am on "/login" with no active session...............................passed
+When I follow the link "Create one".........................................passed
+Then the browser URL should be "/register"..................................passed
+And I should see the heading "Create account"...............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Logout" name="Admin logs out from profile menu" time="1.925">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am logged in as "admin@example.com" with password "Test@1234".......passed
+When I open the profile menu................................................passed
+And I click the "Logout" menu item..........................................passed
+Then the browser URL should be "/login".....................................passed
+And I should see the heading "Sign in"......................................passed
+And local storage should not contain key "wa_token".........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Logout" name="Dashboard requires login after logout" time="2.043">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am logged in as "admin@example.com" with password "Test@1234".......passed
+When I open the profile menu................................................passed
+And I click the "Logout" menu item..........................................passed
+And I navigate to "/dashboard"..............................................passed
+Then the browser URL should be "/login".....................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Create account" name="User registers with a new email and workspace" time="1.894">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+Given I am on "/register" with no active session............................passed
+And I have a unique test email saved as "newUserEmail"......................passed
+When I enter "QA Tester" in the "Full name" field...........................passed
+And I enter the stored email in the "Email" field...........................passed
+And I enter "Test@1234" in the "Password" field.............................passed
+And I enter "QA Workspace" in the "Workspace name (optional)" field.........passed
+And I click the "Create account" button.....................................passed
+Then the browser URL should be "/dashboard".................................passed
+And I should see the heading "Dashboard"....................................passed
+And the sidebar should show workspace name "QA Workspace"...................passed
+And the navigation link "Users" should be visible...........................passed
+And local storage should contain key "wa_token" with a non-empty value......passed
+]]></system-out>
+</testcase>
+<testcase classname="Create account" name="Duplicate email shows registration error" time="1.348">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+Given I am on "/register" with no active session............................passed
+When I enter "Existing User" in the "Full name" field.......................passed
+And I enter "admin@example.com" in the "Email" field........................passed
+And I enter "Test@1234" in the "Password" field.............................passed
+And I click the "Create account" button.....................................passed
+Then the browser URL should be "/register"..................................passed
+And I should see an error message containing "already registered"...........passed
+]]></system-out>
+</testcase>
+<testcase classname="Chat — LangGraph engine" name="Admin uses LangGraph chat engine" time="2.925">
+<skipped message="Chat UI error: OpenAI API key is invalid. Check OPENAI_API_KEY in .env.">
+<![CDATA[org.testng.SkipException: Chat UI error: OpenAI API key is invalid. Check OPENAI_API_KEY in .env.
+	at com.sample3.qa.support.ChatSupport.maybeSkipOnChatError(ChatSupport.java:81)
+	at com.sample3.qa.support.ChatSupport.waitForAssistant(ChatSupport.java:57)
+	at com.sample3.qa.support.ChatSupport.waitForNonEmptyAssistant(ChatSupport.java:30)
+	at com.sample3.qa.steps.ChatSteps.replyNonEmpty(ChatSteps.java:55)
+	at ✽.the chat should show an assistant reply with non-empty text(file:///Users/ravitejamanepalli/projects/sample3/tests/selenium-java/../../features/chat/langgraph.feature:17)
+]]>
+</skipped>
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+And OpenAI is configured on the server......................................passed
+Given I am logged in as "admin@example.com" with password "Test@1234".......passed
+When I open "/langgraph"....................................................passed
+Then I should see chat engine tab "LangGraph" selected......................passed
+And I click the "New chat" button...........................................passed
+When I send chat message "Say hello in one short sentence.".................passed
+Then the chat should show an assistant reply with non-empty text............skipped
+And chat streaming should be complete.......................................skipped
+]]></system-out>
+</testcase>
+<testcase classname="Chat — LangGraph engine" name="Engine tabs switch between OpenAI and LangGraph routes" time="1.972">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+And OpenAI is configured on the server......................................passed
+Given I am logged in as "admin@example.com" with password "Test@1234".......passed
+When I open "/chat".........................................................passed
+And I click the chat engine tab "LangGraph".................................passed
+Then the browser URL should be "/langgraph".................................passed
+When I click the chat engine tab "OpenAI SDK"...............................passed
+Then the browser URL should be "/chat"......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Chat — OpenAI SDK engine" name="Admin starts OpenAI chat and receives a reply" time="2.471">
+<skipped message="Chat UI error: OpenAI API key is invalid. Check OPENAI_API_KEY in .env.">
+<![CDATA[org.testng.SkipException: Chat UI error: OpenAI API key is invalid. Check OPENAI_API_KEY in .env.
+	at com.sample3.qa.support.ChatSupport.maybeSkipOnChatError(ChatSupport.java:81)
+	at com.sample3.qa.support.ChatSupport.waitForAssistant(ChatSupport.java:57)
+	at com.sample3.qa.support.ChatSupport.waitForNonEmptyAssistant(ChatSupport.java:30)
+	at com.sample3.qa.steps.ChatSteps.replyNonEmpty(ChatSteps.java:55)
+	at ✽.the chat should show an assistant reply with non-empty text(file:///Users/ravitejamanepalli/projects/sample3/tests/selenium-java/../../features/chat/openai.feature:18)
+]]>
+</skipped>
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+And OpenAI is configured on the server......................................passed
+Given I am logged in as "admin@example.com" with password "Test@1234".......passed
+When I open "/chat".........................................................passed
+Then I should see chat engine tab "OpenAI SDK" selected.....................passed
+And I click the "New chat" button...........................................passed
+When I send chat message "Say hello in one word."...........................passed
+Then the chat should show an assistant reply with non-empty text............skipped
+And chat streaming should be complete.......................................skipped
+]]></system-out>
+</testcase>
+<testcase classname="Chat — OpenAI SDK engine" name="Time tool prompt shows tool activity when MCP is enabled" time="2.514">
+<skipped message="Chat UI error: OpenAI API key is invalid. Check OPENAI_API_KEY in .env.">
+<![CDATA[org.testng.SkipException: Chat UI error: OpenAI API key is invalid. Check OPENAI_API_KEY in .env.
+	at com.sample3.qa.support.ChatSupport.maybeSkipOnChatError(ChatSupport.java:81)
+	at com.sample3.qa.support.ChatSupport.waitForToolBadgeOrTimeHint(ChatSupport.java:44)
+	at com.sample3.qa.steps.ChatSteps.toolBadge(ChatSteps.java:60)
+	at ✽.the chat should show at least one tool badge(file:///Users/ravitejamanepalli/projects/sample3/tests/selenium-java/../../features/chat/openai.feature:27)
+]]>
+</skipped>
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+And OpenAI is configured on the server......................................passed
+Given I am logged in as "admin@example.com" with password "Test@1234".......passed
+When I open "/chat".........................................................passed
+And I click the "New chat" button...........................................passed
+When I send chat message "What time is it in UTC? Use the time tool.".......passed
+Then the chat should show at least one tool badge...........................skipped
+And the chat should show an assistant reply with non-empty text.............skipped
+And chat streaming should be complete.......................................skipped
+]]></system-out>
+</testcase>
+<testcase classname="Dashboard statistics" name="Admin sees dashboard stat cards and recent members" time="1.958">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am logged in as "admin@example.com" with password "Test@1234".......passed
+When I open "/dashboard"....................................................passed
+Then I should see the heading "Dashboard"...................................passed
+And I should see the stat card "Total members"..............................passed
+And I should see the stat card "Admins".....................................passed
+And I should see the stat card "Members"....................................passed
+And I should see the stat card "My workspaces"..............................passed
+And I should see the table section "Recent members".........................passed
+And the stat card "Total members" should show a value greater than "0"......passed
+]]></system-out>
+</testcase>
+<testcase classname="Dashboard statistics" name="Member sees the same dashboard overview" time="1.905">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am logged in as "user@example.com" with password "Test@1234"........passed
+When I open "/dashboard"....................................................passed
+Then I should see the heading "Dashboard"...................................passed
+And I should see the stat card "Total members"..............................passed
+And I should see the table section "Recent members".........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Role-based navigation" name="Admin sees full application navigation" time="1.902">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am logged in as "admin@example.com" with password "Test@1234".......passed
+When I open "/dashboard"....................................................passed
+Then the navigation link "Dashboard" should be visible......................passed
+And the navigation link "Chat · OpenAI" should be visible...................passed
+And the navigation link "Chat · LangGraph" should be visible................passed
+And the navigation link "Users" should be visible...........................passed
+And the navigation link "Workspace" should be visible.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Role-based navigation" name="Member sees chat and dashboard without admin links" time="5.926">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am logged in as "user@example.com" with password "Test@1234"........passed
+When I open "/dashboard"....................................................passed
+Then the navigation link "Dashboard" should be visible......................passed
+And the navigation link "Chat · OpenAI" should be visible...................passed
+And the navigation link "Chat · LangGraph" should be visible................passed
+And the navigation link "Users" should not be visible.......................passed
+And the navigation link "Workspace" should not be visible...................passed
+]]></system-out>
+</testcase>
+<testcase classname="Workspace members (Users page)" name="Admin sees members table with seeded users" time="2.054">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am logged in as "admin@example.com" with password "Test@1234".......passed
+When I open "/users"........................................................passed
+Then I should see the heading "Users".......................................passed
+And I should see the table column "Name"....................................passed
+And I should see the table column "Email"...................................passed
+And I should see the table column "Role"....................................passed
+And I should see table cell containing "user@example.com"...................passed
+]]></system-out>
+</testcase>
+<testcase classname="Workspace members (Users page)" name="Admin sees Make admin for member role row" time="2.129">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am logged in as "admin@example.com" with password "Test@1234".......passed
+When I open "/users"........................................................passed
+Then I should see the button "Make admin" for member "user@example.com".....passed
+]]></system-out>
+</testcase>
+<testcase classname="Workspace members (Users page)" name="Member cannot open Users page via URL" time="2.472">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am logged in as "user@example.com" with password "Test@1234"........passed
+When I open "/users"........................................................passed
+Then the browser URL should be "/dashboard".................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Workspace join code settings" name="Admin sees join code on workspace page" time="2.114">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am logged in as "admin@example.com" with password "Test@1234".......passed
+When I open "/workspace"....................................................passed
+Then I should see the heading "Workspace"...................................passed
+And I should see the join code input with a value length at least 4.........passed
+And I should see the button "Copy"..........................................passed
+And I should see the button "Regenerate join code"..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Workspace join code settings" name="Admin can copy join code" time="2.194">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am logged in as "admin@example.com" with password "Test@1234".......passed
+When I open "/workspace"....................................................passed
+And I click the "Copy" button...............................................passed
+Then I should see the button "Copied".......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Workspace join code settings" name="Member is redirected from workspace settings URL" time="2.344">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am logged in as "user@example.com" with password "Test@1234"........passed
+When I open "/workspace"....................................................passed
+Then the browser URL should be "/dashboard".................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Workspace sidebar shell" name="Workspace switcher shows Acme Inc for seeded admin" time="1.862">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am logged in as "admin@example.com" with password "Test@1234".......passed
+When I open "/dashboard"....................................................passed
+Then the sidebar should show workspace name "Acme Inc"......................passed
+And the header should show role badge "admin"...............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Workspace sidebar shell" name="Sidebar shows join workspace control" time="1.978">
+<system-out><![CDATA[
+Given the API and UI are available..........................................passed
+And the database is seeded with workspace "Acme Inc"........................passed
+Given I am logged in as "admin@example.com" with password "Test@1234".......passed
+When I open "/dashboard"....................................................passed
+Then I should see the button "Join workspace"...............................passed
+And I should see the field label "Join with code"...........................passed
+]]></system-out>
+</testcase>
+</testsuite>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Workspace Auth API" tests="8" time="0.519">
+  <testsuite name="Smoke / Health" id="5b2ae453-902d-4c32-b884-a71ebe2368bf" timestamp="2026-12-09T17:56:40.133Z" tests="2" failures="0" errors="0" time="0.015">
+    <testcase name="health ok" time="0.015" classname="SmokeHealth"/>
+    <testcase name="status field" time="0.015" classname="SmokeHealth"/>
+  </testsuite>
+  <testsuite name="Smoke / Login Admin" id="d1bf581c-b2a6-4553-9be7-3be874ffc92c" timestamp="2026-12-09T17:56:40.133Z" tests="1" failures="0" errors="0" time="0.228">
+    <testcase name="login 200" time="0.228" classname="SmokeLoginAdmin"/>
+  </testsuite>
+  <testsuite name="Smoke / Me Admin" id="c9b95c01-cce9-4e47-8120-413a97c42603" timestamp="2026-12-09T17:56:40.133Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="me 200" time="0.006" classname="SmokeMeAdmin"/>
+    <testcase name="has memberships" time="0.006" classname="SmokeMeAdmin"/>
+  </testsuite>
+  <testsuite name="Smoke / Dashboard Stats" id="007e5cae-a63b-487b-b7f4-dbeb00627f72" timestamp="2026-12-09T17:56:40.133Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="stats 200" time="0.011" classname="SmokeDashboardStats"/>
+    <testcase name="total_members" time="0.011" classname="SmokeDashboardStats"/>
+  </testsuite>
+  <testsuite name="Smoke / Login Member" id="92f11213-6be7-4d36-822c-82e56ad7d5b1" timestamp="2026-12-09T17:56:40.133Z" tests="1" failures="0" errors="0" time="0.215">
+    <testcase name="member login" time="0.215" classname="SmokeLoginMember"/>
+  </testsuite>
+  <testsuite name="Smoke / Members list forbidden for member" id="23679be8-f0ca-4e38-a463-d92043c1a1e4" timestamp="2026-12-09T17:56:40.133Z" tests="1" failures="0" errors="0" time="0.010">
+    <testcase name="403" time="0.010" classname="SmokeMembersListForbiddenForMember"/>
+  </testsuite>
+  <testsuite name="Smoke / Create OpenAI conversation" id="49e08aec-24ef-49d8-aac6-2db96bf77d3a" timestamp="2026-12-09T17:56:40.133Z" tests="1" failures="0" errors="0" time="0.027">
+    <testcase name="create conv" time="0.027" classname="SmokeCreateOpenAiConversation"/>
+  </testsuite>
+  <testsuite name="Smoke / List chat tools" id="953d490f-d862-4fee-917c-3f191e5871a3" timestamp="2026-12-09T17:56:40.133Z" tests="2" failures="0" errors="0" time="0.007">
+    <testcase name="tools 200" time="0.007" classname="SmokeListChatTools"/>
+    <testcase name="tools array" time="0.007" classname="SmokeListChatTools"/>
+  </testsuite>
+</testsuites>
