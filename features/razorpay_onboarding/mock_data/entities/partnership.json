@@ -1,0 +1,20 @@
+{
+  "entity_key": "partnership",
+  "registration_category": "Registered",
+  "subtype": "Partnership",
+  "legal_name": "HARBOR TRADING PARTNERSHIP",
+  "brand_name_options": ["HARBOR TRADING PARTNERSHIP", "Harbor Trading", "Other"],
+  "selected_brand_name": "Harbor Trading",
+  "business_pan": "AABHT3456F",
+  "pan_fourth_char_expected": "F",
+  "date_of_incorporation": "03-07-2018",
+  "gstin_suggested": "24AABHT3456F1Z6",
+  "registered_address": "Shop 7, Market Yard, Ahmedabad, Gujarat, 380001, India",
+  "operational_address_same_as_registered": false,
+  "operational_address": "Warehouse 2, Ring Road, Ahmedabad, Gujarat, 380015, India",
+  "profiling_subtype_choices": ["Partnership", "LLP", "Proprietorship"],
+  "documents_required": ["partnership_deed"],
+  "moa_aoa_not_required": true,
+  "board_resolution_signatory_name": "Dev Kapoor",
+  "kyc_signatory_id": "signatory_secondary"
+}

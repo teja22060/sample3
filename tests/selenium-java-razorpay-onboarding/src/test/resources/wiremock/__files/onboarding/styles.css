@@ -1,0 +1,16 @@
+body { font-family: system-ui, sans-serif; margin: 0; display: flex; min-height: 100vh; }
+aside { width: 260px; background: #f5f5f5; padding: 1rem; }
+main { flex: 1; padding: 1.5rem; background: #fafafa; }
+#banner { background: #111; color: #fff; padding: 0.5rem 1rem; margin-bottom: 1rem; }
+.modal, .inline-loader, .spinner { margin: 1rem 0; padding: 1rem; background: #e8f0ff; border-radius: 8px; }
+.hidden { display: none !important; }
+.error { color: #b00020; margin: 0.5rem 0; }
+.success { color: #0a6; }
+input, select, button { font-size: 1rem; margin: 0.25rem 0; }
+#btn-continue { background: #2b7fff; color: #fff; border: none; padding: 0.75rem 2rem; border-radius: 6px; }
+#btn-continue.loading { opacity: 0.7; }
+#btn-continue:disabled { opacity: 0.4; }
+.milestone.done::before { content: "✓ "; color: green; }
+.milestone.active { font-weight: bold; background: #eee; }
+.upload-zone { border: 2px dashed #999; padding: 1rem; margin: 0.5rem 0; }
+.otp-box { width: 2rem; text-align: center; }

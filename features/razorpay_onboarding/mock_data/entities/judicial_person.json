@@ -1,0 +1,17 @@
+{
+  "entity_key": "judicial_person",
+  "registration_category": "Registered",
+  "subtype": "Judicial Person",
+  "legal_name": "COURT APPOINTED LIQUIDATOR CELL",
+  "brand_name_options": ["COURT APPOINTED LIQUIDATOR CELL", "Liquidator Cell", "Other"],
+  "selected_brand_name": "Liquidator Cell",
+  "business_pan": "AABJL1122J",
+  "pan_fourth_char_expected": "J",
+  "date_of_incorporation": "15-06-2022",
+  "gstin_suggested": "10AABJL1122J1Z3",
+  "registered_address": "Court Annex, Patna, Bihar, 800001, India",
+  "operational_address_same_as_registered": true,
+  "documents_required": [],
+  "moa_aoa_not_required": true,
+  "kyc_signatory_id": "signatory_secondary"
+}

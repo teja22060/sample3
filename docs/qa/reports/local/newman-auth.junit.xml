@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Workspace Auth API" tests="3" time="0.246">
+  <testsuite name="api / auth / login / Login" id="f19dc449-d5e9-4597-96c1-7f24051fd56c" timestamp="2026-12-16T04:35:09.808Z" tests="2" failures="0" errors="0" time="0.234">
+    <testcase name="login returns 200" time="0.234" classname="ApiAuthLoginLogin"/>
+    <testcase name="access_token present" time="0.234" classname="ApiAuthLoginLogin"/>
+  </testsuite>
+  <testsuite name="api / auth / me / Me" id="23302dfc-2a3d-44aa-b225-295a303b5af9" timestamp="2026-12-16T04:35:09.808Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="me returns 200" time="0.010" classname="ApiAuthMeMe"/>
+    <testcase name="memberships present" time="0.010" classname="ApiAuthMeMe"/>
+  </testsuite>
+  <testsuite name="api / health / Health" id="a5a84edd-4655-4817-a6ea-c999c784a7e4" timestamp="2026-12-16T04:35:09.808Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="health returns 200" time="0.002" classname="ApiHealthHealth"/>
+    <testcase name="status is ok" time="0.002" classname="ApiHealthHealth"/>
+  </testsuite>
+</testsuites>

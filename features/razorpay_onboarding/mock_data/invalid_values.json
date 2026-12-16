@@ -1,0 +1,36 @@
+{
+  "pan": {
+    "too_short": "ABC1234",
+    "too_long": "AAACW1234CEXTRA1",
+    "eleven_chars": "AAACW12345",
+    "invalid_chars": "AAAC@1234C",
+    "lowercase": "aaacw1234c",
+    "empty": "",
+    "spaces": "AAACW 1234C"
+  },
+  "gstin": {
+    "too_short": "29AAAC",
+    "too_long": "29AAACW1234C1Z5EXTRA",
+    "invalid_format": "NOT_A_GSTIN",
+    "wrong_check_digit": "29AAACW1234C1Z0",
+    "invalid_state_code": "99AAACW1234C1Z5",
+    "empty": ""
+  },
+  "mobile_india": {
+    "too_short": "98765",
+    "too_long": "9876543210123",
+    "non_numeric": "98ABC43210",
+    "wrong_prefix": "5876543210"
+  },
+  "otp": {
+    "too_short": "12345",
+    "too_long": "1234567",
+    "non_numeric": "12AB56",
+    "empty": ""
+  },
+  "bank": {
+    "account_non_digits": "12AB-34",
+    "ifsc_too_short": "SBIN123",
+    "ifsc_invalid": "INVALID0"
+  }
+}

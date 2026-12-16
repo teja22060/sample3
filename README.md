@@ -115,7 +115,7 @@ make dev
 |---|---|
 | UI | http://localhost:5173 |
 | API | http://localhost:8000 (interactive docs at `/docs`) |
-| Postgres | `localhost:5433` (host; override with `POSTGRES_PORT`), user `workspace`, password `workspace`, db `workspace_auth` |
+| Postgres | `localhost:5434` (host; override with `POSTGRES_PORT`), user `workspace`, password `workspace`, db `workspace_auth` |
 
 | Make target | What it does |
 |---|---|
@@ -172,7 +172,44 @@ Safety rules: the last admin of a workspace cannot be demoted or removed, and yo
 
 ## API reference
 
-Interactive docs are at http://localhost:8000/docs.
+| Resource | Location |
+|---|---|
+| Live Swagger UI (API running) | http://localhost:8000/docs |
+| OpenAPI JSON (live) | http://localhost:8000/openapi.json |
+| Static OpenAPI spec | [`docs/api/workspace-auth-openapi.json`](docs/api/workspace-auth-openapi.json) |
+| API docs hub | [`docs/api/index.html`](docs/api/index.html) |
+| Swagger UI (embedded spec) | [`docs/api/openapi-viewer.html`](docs/api/openapi-viewer.html) — open from disk; **Try it out** needs `make dev` |
+| ReDoc (read-only) | [`docs/api/redoc.html`](docs/api/redoc.html) |
+| Postman collection | [`docs/api/workspace-auth.postman_collection.json`](docs/api/workspace-auth.postman_collection.json) |
+| Postman environment (local) | [`docs/api/workspace-auth.postman_environment.json`](docs/api/workspace-auth.postman_environment.json) |
+
+Regenerate the static spec and Postman files after API changes: `make openapi`.
+
+**Postman:** Import the collection (and optional environment). Run **Login** then **Me** — tests save `bearerToken` and `workspace_id` for other requests. Start the API with `make dev` first.
+
+### Newman (API smoke from the CLI)
+
+**Newman** is Postman’s command-line runner: it executes a collection (requests + test scripts) without the Postman app—useful for CI and quick smoke checks.
+
+With the API running (`make dev`):
+
+```bash
+make test-api-smoke-auth
+```
+
+That runs folders **health → login → me** from the collection, asserts status codes and JWT/profile fields, and writes JUnit to `docs/qa/reports/local/newman-auth.junit.xml`.
+
+Equivalent manual command:
+
+```bash
+npx newman run docs/api/workspace-auth.postman_collection.json \
+  -e docs/api/workspace-auth.postman_environment.json \
+  --folder health --folder login --folder me \
+  --reporters cli,junit \
+  --reporter-junit-export docs/qa/reports/local/newman-auth.junit.xml
+```
+
+Override the API base URL: `make test-api-smoke-auth API_URL=http://127.0.0.1:8000`
 
 | Group | Endpoints |
 |---|---|

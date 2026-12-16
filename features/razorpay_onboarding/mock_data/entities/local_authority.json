@@ -1,0 +1,17 @@
+{
+  "entity_key": "local_authority",
+  "registration_category": "Registered",
+  "subtype": "Local Authority",
+  "legal_name": "CITY WATER BOARD",
+  "brand_name_options": ["CITY WATER BOARD", "City Water", "Other"],
+  "selected_brand_name": "City Water",
+  "business_pan": "AABLC3344L",
+  "pan_fourth_char_expected": "L",
+  "date_of_incorporation": "01-04-2008",
+  "gstin_suggested": "36AABLC3344L1Z6",
+  "registered_address": "Municipal HQ, Hyderabad, Telangana, 500001, India",
+  "operational_address_same_as_registered": true,
+  "documents_required": [],
+  "moa_aoa_not_required": true,
+  "kyc_signatory_id": "signatory_primary"
+}

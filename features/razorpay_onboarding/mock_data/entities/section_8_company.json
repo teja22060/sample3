@@ -1,0 +1,19 @@
+{
+  "entity_key": "section_8_company",
+  "registration_category": "Registered",
+  "subtype": "Section 8 Company",
+  "legal_name": "GREEN CANOPY FOUNDATION",
+  "brand_name_options": ["GREEN CANOPY FOUNDATION", "Green Canopy", "Other"],
+  "selected_brand_name": "Green Canopy",
+  "business_pan": "AAACG9012C",
+  "pan_fourth_char_expected": "C",
+  "date_of_incorporation": "22-08-2020",
+  "cin": "U85300DL2020NPL345678",
+  "gstin_suggested": "07AAACG9012C1Z1",
+  "registered_address": "C-18, Community Block, New Delhi, Delhi, 110016, India",
+  "operational_address_same_as_registered": true,
+  "profiling_subtype_choices": ["Private Limited", "Public Limited", "Section 8 Company"],
+  "documents_required": ["moa", "aoa"],
+  "board_resolution_signatory_name": "Priya Nair",
+  "kyc_signatory_id": "signatory_primary"
+}

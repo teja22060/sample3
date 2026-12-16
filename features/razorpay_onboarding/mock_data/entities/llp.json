@@ -1,0 +1,21 @@
+{
+  "entity_key": "llp",
+  "registration_category": "Registered",
+  "subtype": "LLP",
+  "legal_name": "BRIGHT LANE LLP",
+  "brand_name_options": ["BRIGHT LANE LLP", "Bright Lane", "Other"],
+  "selected_brand_name": "Bright Lane",
+  "business_pan": "AABBL5678F",
+  "pan_fourth_char_expected": "F",
+  "date_of_incorporation": "14-01-2021",
+  "llpin": "AAB-1234",
+  "gstin_suggested": "29AABBL5678F1Z4",
+  "registered_address": "91, Industrial Layout, Bengaluru, Karnataka, 560048, India",
+  "operational_address_same_as_registered": true,
+  "profiling_subtype_choices": ["LLP", "Partnership", "Private Limited"],
+  "documents_required": ["llp_agreement"],
+  "moa_aoa_not_required": true,
+  "board_resolution_signatory_name": "Priya Nair",
+  "kyc_signatory_id": "signatory_primary",
+  "settlement_account_id": "acct_llp_primary"
+}

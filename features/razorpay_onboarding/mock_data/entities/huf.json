@@ -1,0 +1,18 @@
+{
+  "entity_key": "huf",
+  "registration_category": "Registered",
+  "subtype": "HUF",
+  "legal_name": "KAPOOR HUF",
+  "brand_name_options": ["KAPOOR HUF", "Kapoor Family", "Other"],
+  "selected_brand_name": "Kapoor Family",
+  "business_pan": "AABHK2345H",
+  "pan_fourth_char_expected": "H",
+  "date_of_incorporation": "01-04-2014",
+  "gstin_suggested": "09AABHK2345H1Z0",
+  "registered_address": "HUF Residence, Sector 15, Noida, Uttar Pradesh, 201301, India",
+  "operational_address_same_as_registered": true,
+  "documents_required": ["proprietor_pan"],
+  "moa_aoa_not_required": true,
+  "kyc_signatory_id": "signatory_secondary",
+  "kyc_is_karta": true
+}

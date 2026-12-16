@@ -1,13 +1,34 @@
 from datetime import datetime
-from typing import Literal
+from typing import Any, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 from app.models import WorkspaceRole
 
+# Sample values for OpenAPI / Swagger UI (see seeded users in app/seed.py).
+EXAMPLE_LOGIN = {"email": "admin@example.com", "password": "Test@1234"}
+EXAMPLE_REGISTER = {
+    "email": "newuser@example.com",
+    "password": "Test@1234",
+    "full_name": "New User",
+    "workspace_name": "My Workspace",
+}
+EXAMPLE_WORKSPACE_CREATE = {"name": "Product Team"}
+EXAMPLE_WORKSPACE_JOIN = {"join_code": "ACME2024"}
+EXAMPLE_MEMBER_ROLE = {"role": "admin"}
+EXAMPLE_CONVERSATION_CREATE = {"title": "Research assistant", "engine": "openai"}
+EXAMPLE_CONVERSATION_RENAME = {"title": "Renamed chat"}
+EXAMPLE_CHAT_MESSAGE = {"content": "What time is it in Tokyo?"}
+
+
+def _body_example(example: dict[str, Any]) -> ConfigDict:
+    return ConfigDict(json_schema_extra={"example": example, "examples": [example]})
+
 
 class RegisterRequest(BaseModel):
+    model_config = _body_example(EXAMPLE_REGISTER)
+
     email: EmailStr
     password: str = Field(min_length=8)
     full_name: str = Field(min_length=1, max_length=255)
@@ -15,6 +36,8 @@ class RegisterRequest(BaseModel):
 
 
 class LoginRequest(BaseModel):
+    model_config = _body_example(EXAMPLE_LOGIN)
+
     email: EmailStr
     password: str
 
@@ -44,10 +67,14 @@ class UserOut(BaseModel):
 
 
 class WorkspaceCreate(BaseModel):
+    model_config = _body_example(EXAMPLE_WORKSPACE_CREATE)
+
     name: str = Field(min_length=1, max_length=255)
 
 
 class WorkspaceJoin(BaseModel):
+    model_config = _body_example(EXAMPLE_WORKSPACE_JOIN)
+
     join_code: str = Field(min_length=4, max_length=16)
 
 
@@ -71,6 +98,8 @@ class MemberOut(BaseModel):
 
 
 class MemberRoleUpdate(BaseModel):
+    model_config = _body_example(EXAMPLE_MEMBER_ROLE)
+
     role: WorkspaceRole
 
 
@@ -78,11 +107,15 @@ ChatEngine = Literal["openai", "langgraph"]
 
 
 class ConversationCreate(BaseModel):
+    model_config = _body_example(EXAMPLE_CONVERSATION_CREATE)
+
     title: str | None = Field(default=None, max_length=255)
     engine: ChatEngine = "openai"
 
 
 class ConversationUpdate(BaseModel):
+    model_config = _body_example(EXAMPLE_CONVERSATION_RENAME)
+
     title: str = Field(min_length=1, max_length=255)
 
 
@@ -113,6 +146,8 @@ class ConversationDetail(ConversationOut):
 
 
 class ChatRequest(BaseModel):
+    model_config = _body_example(EXAMPLE_CHAT_MESSAGE)
+
     content: str = Field(min_length=1, max_length=8000)
 
 

@@ -1,0 +1,30 @@
+{
+  "valid_settlement_accounts": [
+    {
+      "id": "acct_acme_primary",
+      "account_number": "50123456789012",
+      "ifsc": "SBIN0001234",
+      "account_holder_must_match": "ACME WIDGETS PRIVATE LIMITED"
+    },
+    {
+      "id": "acct_llp_primary",
+      "account_number": "60234567890123",
+      "ifsc": "HDFC0000456",
+      "account_holder_must_match": "BRIGHT LANE LLP"
+    }
+  ],
+  "invalid_for_negative_tests": [
+    {
+      "id": "wrong_ifsc",
+      "account_number": "50123456789012",
+      "ifsc": "INVALID0",
+      "expected_error_contains": "IFSC"
+    },
+    {
+      "id": "mismatch_name",
+      "account_number": "99999999999999",
+      "ifsc": "ICIC0000789",
+      "expected_error_contains": "name"
+    }
+  ]
+}

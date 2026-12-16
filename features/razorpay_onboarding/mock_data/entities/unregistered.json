@@ -1,0 +1,18 @@
+{
+  "entity_key": "unregistered",
+  "registration_category": "Unregistered",
+  "subtype": "Proprietorship",
+  "legal_name": "POPUP STALL BY NEHA",
+  "brand_name_options": ["POPUP STALL BY NEHA", "Popup Stall", "Other"],
+  "selected_brand_name": "Popup Stall",
+  "business_pan": "ABCPN9988P",
+  "pan_fourth_char_expected": "P",
+  "uses_personal_pan_for_business": true,
+  "gstin_manual": "Not applicable or enter later",
+  "registered_address": "Weekly market, Sector 22, Chandigarh, 160022, India",
+  "operational_address_same_as_registered": true,
+  "documents_required": ["proprietor_pan"],
+  "moa_aoa_not_required": true,
+  "board_resolution_not_required": true,
+  "kyc_signatory_id": "signatory_primary"
+}

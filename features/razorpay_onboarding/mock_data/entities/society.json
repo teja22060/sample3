@@ -1,0 +1,18 @@
+{
+  "entity_key": "society",
+  "registration_category": "Registered",
+  "subtype": "Society",
+  "legal_name": "CIVIC WELFARE SOCIETY",
+  "brand_name_options": ["CIVIC WELFARE SOCIETY", "Civic Welfare", "Other"],
+  "selected_brand_name": "Civic Welfare",
+  "business_pan": "AABCS4567J",
+  "pan_fourth_char_expected": "J",
+  "date_of_incorporation": "18-12-2016",
+  "gstin_suggested": "32AABCS4567J1Z9",
+  "registered_address": "Hall No 3, Co-op Complex, Kochi, Kerala, 682001, India",
+  "operational_address_same_as_registered": true,
+  "documents_required": ["society_registration"],
+  "moa_aoa_not_required": true,
+  "board_resolution_signatory_name": "Dev Kapoor",
+  "kyc_signatory_id": "signatory_secondary"
+}

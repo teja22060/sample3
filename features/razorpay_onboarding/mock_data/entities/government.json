@@ -1,0 +1,17 @@
+{
+  "entity_key": "government",
+  "registration_category": "Registered",
+  "subtype": "Government",
+  "legal_name": "MUNICIPAL SERVICES DEPARTMENT",
+  "brand_name_options": ["MUNICIPAL SERVICES DEPARTMENT", "Municipal Services", "Other"],
+  "selected_brand_name": "Municipal Services",
+  "business_pan": "AABMG6789G",
+  "pan_fourth_char_expected": "G",
+  "date_of_incorporation": "01-01-2010",
+  "gstin_suggested": "06AABMG6789G1Z4",
+  "registered_address": "Govt Complex, Block A, Chandigarh, 160017, India",
+  "operational_address_same_as_registered": true,
+  "documents_required": [],
+  "moa_aoa_not_required": true,
+  "kyc_signatory_id": "signatory_primary"
+}

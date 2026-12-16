@@ -1,0 +1,29 @@
+{
+  "timeouts_seconds": {
+    "onboarding_hub_spinner": 90,
+    "profiling_pan_validation": 30,
+    "subtype_options_load": 60,
+    "business_pan_ocr_upload": 45,
+    "pan_name_government_fetch": 90,
+    "ckyc_processing_modal_each": 120,
+    "ckyc_incorporation_total": 180,
+    "business_documents_gst_fetch": 90,
+    "gstin_suggestions_load": 60,
+    "kyc_board_resolution_upload": 30,
+    "signatory_pan_government_fetch": 90,
+    "ckyc_otp_generate": 45,
+    "ckyc_otp_verify": 120,
+    "signatory_ckyc_preview_load": 90,
+    "registered_address_cin_fetch": 60,
+    "bank_account_verification": 90
+  },
+  "loader_copy": {
+    "onboarding_hub": "spinner on easy.razorpay.com/onboarding",
+    "subtype_skeleton": "skeleton placeholders on business_subtype_component",
+    "processing_request": "Processing your request",
+    "fetching_smooth_experience": "Fetching details for a smooth experience",
+    "business_documents_fetching": "Fetching details",
+    "continue_button_loading": "Continue button shows loading spinner",
+    "otp_resend_countdown": "Resend OTP in"
+  }
+}

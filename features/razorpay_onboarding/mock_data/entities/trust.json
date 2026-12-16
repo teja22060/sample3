@@ -1,0 +1,18 @@
+{
+  "entity_key": "trust",
+  "registration_category": "Registered",
+  "subtype": "Trust",
+  "legal_name": "RIVER EDUCATION TRUST",
+  "brand_name_options": ["RIVER EDUCATION TRUST", "River Education", "Other"],
+  "selected_brand_name": "River Education",
+  "business_pan": "AABRT7890T",
+  "pan_fourth_char_expected": "T",
+  "date_of_incorporation": "09-04-2017",
+  "gstin_suggested": "33AABRT7890T1Z2",
+  "registered_address": "Trust House, College Road, Chennai, Tamil Nadu, 600006, India",
+  "operational_address_same_as_registered": true,
+  "documents_required": ["trust_deed"],
+  "moa_aoa_not_required": true,
+  "board_resolution_signatory_name": "Priya Nair",
+  "kyc_signatory_id": "signatory_primary"
+}

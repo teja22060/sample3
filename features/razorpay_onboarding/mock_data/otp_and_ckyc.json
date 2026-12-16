@@ -1,0 +1,20 @@
+{
+  "ckyc": {
+    "processing_messages": [
+      "Processing your request",
+      "Fetching details for a smooth experience"
+    ],
+    "cin_verified_label": "Verified",
+    "aadhaar_verified_labels": [
+      "Identity Proof via Aadhaar Card (Front)",
+      "Identity Proof via Aadhaar Card (Back)"
+    ],
+    "pan_name_fetch_error_copy": "There was an error while fetching your name from business PAN"
+  },
+  "otp": {
+    "length": 6,
+    "resend_countdown_seconds_min": 30,
+    "invalid_otp": "000000",
+    "expired_otp": "111111"
+  }
+}

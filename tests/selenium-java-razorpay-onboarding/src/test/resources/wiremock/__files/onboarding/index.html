@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Razorpay Onboarding Mock</title>
+  <link rel="stylesheet" href="/onboarding/styles.css"/>
+</head>
+<body>
+  <aside id="sidebar">
+    <h2>Onboarding: Razorpay Payments</h2>
+    <ul id="milestones"></ul>
+    <label class="test-mode"><input type="checkbox" id="test-mode-toggle"/> Test Mode</label>
+  </aside>
+  <main>
+    <div id="banner">Complete Setup to unlock ZERO* Platform Fees</div>
+    <section id="step-panel">
+      <h1 id="step-heading">Loading</h1>
+      <p id="step-sub"></p>
+      <div id="alerts"></div>
+      <div id="loader-processing" class="modal hidden">Processing your request</div>
+      <div id="loader-fetching-smooth" class="modal hidden">Fetching details for a smooth experience</div>
+      <div id="loader-fetching" class="inline-loader hidden">Fetching details</div>
+      <div id="loader-hub" class="spinner hidden"></div>
+      <div id="step-body"></div>
+      <button id="btn-continue" type="button">Continue</button>
+    </section>
+  </main>
+  <script src="/onboarding/app.js"></script>
+</body>
+</html>

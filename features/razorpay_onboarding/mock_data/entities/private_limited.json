@@ -1,0 +1,20 @@
+{
+  "entity_key": "private_limited",
+  "registration_category": "Registered",
+  "subtype": "Private Limited",
+  "legal_name": "ACME WIDGETS PRIVATE LIMITED",
+  "brand_name_options": ["ACME WIDGETS PRIVATE LIMITED", "Acme Widgets", "Other"],
+  "selected_brand_name": "Acme Widgets",
+  "business_pan": "AAACW1234C",
+  "pan_fourth_char_expected": "C",
+  "date_of_incorporation": "12-03-2019",
+  "cin": "U74999KA2019PTC012345",
+  "gstin_suggested": "29AAACW1234C1Z5",
+  "gstin_alternate_manual": "29AAACW1234C2Z8",
+  "registered_address": "Plot 12, Tech Park Phase 2, Bengaluru, Karnataka, 560100, India",
+  "operational_address_same_as_registered": true,
+  "profiling_subtype_choices": ["Private Limited", "Public Limited", "Section 8 Company"],
+  "documents_required": ["moa", "aoa"],
+  "board_resolution_signatory_name": "Priya Nair",
+  "kyc_signatory_id": "signatory_primary"
+}

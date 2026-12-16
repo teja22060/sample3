@@ -1,0 +1,35 @@
+{
+  "files_directory": "features/razorpay_onboarding/mock_data/files",
+  "regenerate_command": "python3 features/razorpay_onboarding/mock_data/files/generate_mock_documents.py",
+  "upload_limits": {
+    "business_pan_mb": 5,
+    "moa_aoa_mb": 15,
+    "board_resolution_mb": 15,
+    "signatory_pan_mb": 5,
+    "allowed_extensions_business_pan": ["pdf", "jpeg", "png", "jpg"],
+    "allowed_extensions_moa_aoa": ["pdf", "jpeg", "png", "jpg", "heif", "heic"]
+  },
+  "placeholder_files": {
+    "business_pan": "mock_acme_business_pan.pdf",
+    "business_pan_jpg": "mock_acme_business_pan.jpg",
+    "moa": "mock_acme_moa.pdf",
+    "aoa": "mock_acme_aoa.pdf",
+    "gst_certificate": "mock_acme_gst_registration.pdf",
+    "llp_agreement": "mock_brightlane_llp_agreement.pdf",
+    "partnership_deed": "mock_harbor_partnership_deed.pdf",
+    "trust_deed": "mock_river_trust_deed.pdf",
+    "society_registration": "mock_civic_society_registration.pdf",
+    "board_resolution": "mock_acme_board_resolution.pdf",
+    "power_of_attorney": "mock_acme_poa.pdf",
+    "signatory_pan": "mock_priya_signatory_pan.pdf",
+    "proprietor_pan": "mock_solo_proprietor_pan.pdf",
+    "invalid_type": "mock_notes.txt",
+    "oversize_business_pan_pdf_6mb": "mock_oversize_business_pan_6mb.pdf",
+    "oversize_business_pan_jpg_6mb": "mock_oversize_business_pan_6mb.jpg",
+    "oversize_signatory_pan_jpg_6mb": "mock_oversize_signatory_pan_6mb.jpg",
+    "oversize_moa_16mb": "mock_oversize_moa_16mb.pdf",
+    "oversize_aoa_16mb": "mock_oversize_aoa_16mb.pdf",
+    "oversize_board_resolution_16mb": "mock_oversize_board_resolution_16mb.pdf",
+    "oversize_stub": "mock_oversize_20mb.pdf"
+  }
+}

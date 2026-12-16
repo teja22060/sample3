@@ -1,0 +1,22 @@
+{
+  "entity_key": "proprietorship",
+  "registration_category": "Registered",
+  "subtype": "Proprietorship",
+  "legal_name": "SOLO CRAFTS",
+  "brand_name_options": ["SOLO CRAFTS", "Solo", "Other"],
+  "selected_brand_name": "Solo",
+  "business_pan": "AABPS9012P",
+  "pan_fourth_char_expected": "P",
+  "uses_personal_pan_for_business": true,
+  "proprietor_name_on_pan": "Rahul Desai",
+  "date_of_incorporation": "N/A",
+  "gstin_suggested": "19AABPS9012P1Z7",
+  "registered_address": "14, Artisan Lane, Pune, Maharashtra, 411001, India",
+  "operational_address_same_as_registered": true,
+  "profiling_hint": "If you are not registered, enter your personal PAN",
+  "documents_required": ["proprietor_pan"],
+  "moa_aoa_not_required": true,
+  "board_resolution_not_required": true,
+  "kyc_signatory_id": "signatory_primary",
+  "kyc_is_proprietor": true
+}
