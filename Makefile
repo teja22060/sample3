@@ -58,8 +58,8 @@ pids=$$(lsof -tiTCP:$$port -sTCP:LISTEN 2>/dev/null || true); \
 if [ -n "$$pids" ]; then \
   for pid in $$pids; do \
     cmd=$$(ps -p $$pid -o command= 2>/dev/null || true); \
-    if echo "$$cmd" | grep -q 'sample3'; then \
-      echo "  Stopping sample3 process $$pid on port $$port"; \
+    if echo "$$cmd" | grep -qE 'sample3|app\.main:app'; then \
+      echo "  Stopping dev process $$pid on port $$port"; \
       kill -TERM $$pid 2>/dev/null || true; \
     else \
       echo "ERROR: port $$port is in use by PID $$pid (not sample3)."; \
@@ -68,16 +68,23 @@ if [ -n "$$pids" ]; then \
       exit 1; \
     fi; \
   done; \
-  sleep 0.4; \
+  sleep 0.5; \
+  pids=$$(lsof -tiTCP:$$port -sTCP:LISTEN 2>/dev/null || true); \
+  for pid in $$pids; do \
+    kill -KILL $$pid 2>/dev/null || true; \
+  done; \
+  sleep 0.2; \
 fi
 endef
 
 stop-dev:
 	@echo "Freeing dev ports $(BACKEND_PORT) / $(FRONTEND_PORT)..."
+	@pkill -f "$(ROOT)/backend/.venv/bin/uvicorn app.main:app" 2>/dev/null || true
+	@pkill -f "$(ROOT)/backend.*uvicorn app.main:app" 2>/dev/null || true
+	@pkill -f "$(ROOT)/frontend/node_modules/.bin/vite" 2>/dev/null || true
+	@pkill -f "$(ROOT)/frontend.*vite --host 127.0.0.1 --port $(FRONTEND_PORT)" 2>/dev/null || true
 	@$(call free_dev_port,$(BACKEND_PORT))
 	@$(call free_dev_port,$(FRONTEND_PORT))
-	@pkill -f "$(ROOT)/backend/.venv/bin/uvicorn app.main:app" 2>/dev/null || true
-	@pkill -f "$(ROOT)/frontend/node_modules/.bin/vite" 2>/dev/null || true
 
 infra:
 	@$(load_project_env) && cd "$(ROOT)" && docker compose up -d --remove-orphans
@@ -102,7 +109,7 @@ frontend: setup stop-dev
 	@cd "$(FRONTEND)" && npm run dev -- --host 127.0.0.1 --port $(FRONTEND_PORT) --strictPort
 
 # Starts Postgres, migrates, then runs API + Vite together (Ctrl+C stops both app processes).
-dev: setup stop-dev infra migrate
+dev: setup stop-dev infra migrate stop-dev
 	@echo "API  → http://localhost:$(BACKEND_PORT)"
 	@echo "UI   → http://localhost:$(FRONTEND_PORT)"
 	@echo "Ctrl+C stops backend and frontend (Postgres keeps running; use make stop)."
